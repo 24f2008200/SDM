@@ -215,6 +215,13 @@ B=
 \left\{
 \hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}
 \right\}
+$$
+
+$$
+B=
+\left\{
+\hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}
+\right\}
 \cup
 \left\{
 \hat\mu^*\geq\mu^*+\frac{\Delta_i}{2}
