@@ -29,25 +29,25 @@ Our objective is to identify the arm with the minimum expected loss.
 Define the optimal arm:
 
 $$
-i^*=\arg\min_{i\in\{1,\ldots,d\}}\mu_i
+i^{\ast}=\arg\min_{i\in\{1,\ldots,d\}}\mu_i
 $$
 
 and its expected loss:
 
 $$
-\mu^*=\mu_{i^*}
+\mu^{\ast}=\mu_{i^{\ast}}
 $$
 
 For every suboptimal arm $i$, define its suboptimality gap:
 
 $$
-\boxed{\Delta_i=\mu_i-\mu^*>0}
+\boxed{\Delta_i=\mu_i-\mu^{\ast}>0}
 $$
 
 The smallest gap is:
 
 $$
-\boxed{\Delta=\min_{i\ne i^*}\Delta_i}
+\boxed{\Delta=\min_{i\ne i^{\ast}}\Delta_i}
 $$
 
 This is the gap between the best and second-best arms.
@@ -72,7 +72,7 @@ Therefore:
 
 $$
 \boxed{
-R_T=\sum_{i\ne i^*}\Delta_i\mathbb E[N_T(i)]
+R_T=\sum_{i\ne i^{\ast}}\Delta_i\mathbb E[N_T(i)]
 }
 $$
 
@@ -153,7 +153,7 @@ Therefore:
 $$
 \{\hat i=i\}
 \subseteq
-\{\hat\mu_i\leq\hat\mu_{i^*}\}
+\{\hat\mu_i\leq\hat\mu_{i^{\ast}}\}
 $$
 
 Consequently:
@@ -162,7 +162,7 @@ $$
 \boxed{
 P(\hat i=i)
 \leq
-P(\hat\mu_i\leq\hat\mu_{i^*})
+P(\hat\mu_i\leq\hat\mu_{i^{\ast}})
 }
 \tag{1}
 $$
@@ -199,13 +199,13 @@ This is the clever step in the professor's derivation.
 Recall:
 
 $$
-\mu_i=\mu^*+\Delta_i
+\mu_i=\mu^{\ast}+\Delta_i
 $$
 
 We are interested in the event:
 
 $$
-A=\{\hat\mu_i\leq\hat\mu^*\}
+A=\{\hat\mu_i\leq\hat\mu^{\ast}\}
 $$
 
 Now introduce another event:
@@ -217,7 +217,7 @@ B=
 \right\}
 \cup
 \left\{
-\hat\mu^*\geq\mu^*+\frac{\Delta_i}{2}
+\hat\mu^{\ast}\geq\mu^{\ast}+\frac{\Delta_i}{2}
 \right\}
 $$
 
@@ -247,15 +247,15 @@ $$
 and
 
 $$
-\hat\mu^*<\mu^*+\frac{\Delta_i}{2}
+\hat\mu^{\ast}<\mu^{\ast}+\frac{\Delta_i}{2}
 $$
 
 Adding the inequalities:
 
 $$
-\hat\mu_i+\hat\mu^*
+\hat\mu_i+\hat\mu^{\ast}
 >
-\mu_i+\mu^*-\frac{\Delta_i}{2}
+\mu_i+\mu^{\ast}-\frac{\Delta_i}{2}
 $$
 
 More directly, using the two individual inequalities:
@@ -267,25 +267,25 @@ $$
 $$
 
 $$
-\hat\mu^*
+\hat\mu^{\ast}
 <
-\mu^*+\frac{\Delta_i}{2}
+\mu^{\ast}+\frac{\Delta_i}{2}
 $$
 
-Since $\mu_i=\mu^*+\Delta_i$,
+Since $\mu_i=\mu^{\ast}+\Delta_i$,
 
 $$
 \hat\mu_i
 >
-\mu^*+\frac{\Delta_i}{2}
+\mu^{\ast}+\frac{\Delta_i}{2}
 >
-\hat\mu^*
+\hat\mu^{\ast}
 $$
 
 Therefore:
 
 $$
-\hat\mu_i>\hat\mu^*
+\hat\mu_i>\hat\mu^{\ast}
 $$
 
 which means event $A$ cannot happen.
@@ -314,14 +314,14 @@ Therefore:
 
 $$
 \boxed{
-P(\hat\mu_i\leq\hat\mu^*)
+P(\hat\mu_i\leq\hat\mu^{\ast})
 \leq
 P\left(
 \hat\mu_i-\mu_i\leq-\frac{\Delta_i}{2}
 \right)
 +
 P\left(
-\hat\mu^*-\mu^*\geq\frac{\Delta_i}{2}
+\hat\mu^{\ast}-\mu^{\ast}\geq\frac{\Delta_i}{2}
 \right)
 }
 \tag{2}
@@ -401,7 +401,7 @@ Similarly:
 
 $$
 P\left(
-\hat\mu^*-\mu^*\geq\frac{\Delta_i}{2}
+\hat\mu^{\ast}-\mu^{\ast}\geq\frac{\Delta_i}{2}
 \right)
 \leq
 e^{-m\Delta_i^2/2}
@@ -412,7 +412,7 @@ $$
 Substituting into equation (2):
 
 $$
-P(\hat\mu_i\leq\hat\mu^*)
+P(\hat\mu_i\leq\hat\mu^{\ast})
 \leq
 e^{-m\Delta_i^2/2}
 +
@@ -473,17 +473,17 @@ The events corresponding to different selected arms are mutually exclusive.
 Therefore:
 
 $$
-P(\hat i\ne i^*)
+P(\hat i\ne i^{\ast})
 =
-\sum_{i\ne i^*}P(\hat i=i)
+\sum_{i\ne i^{\ast}}P(\hat i=i)
 $$
 
 Using equation (3):
 
 $$
-P(\hat i\ne i^*)
+P(\hat i\ne i^{\ast})
 \leq
-2\sum_{i\ne i^*}
+2\sum_{i\ne i^{\ast}}
 \exp\left(
 -\frac{T_0\Delta_i^2}{2d}
 \right)
@@ -508,7 +508,7 @@ There are $d-1$ suboptimal arms.
 Hence:
 
 $$
-P(\hat i\ne i^*)
+P(\hat i\ne i^{\ast})
 \leq
 2(d-1)
 \exp\left(-\frac{T_0\Delta^2}{2d}\right)
@@ -518,7 +518,7 @@ Using $d-1\leq d$, we get the simpler bound:
 
 $$
 \boxed{
-P(\hat i\ne i^*)
+P(\hat i\ne i^{\ast})
 \leq
 2d\exp\left(
 -\frac{T_0\Delta^2}{2d}
@@ -539,7 +539,7 @@ Recall:
 
 $$
 R_T=
-\sum_{i\ne i^*}
+\sum_{i\ne i^{\ast}}
 \Delta_i\mathbb E[N_T(i)]
 $$
 
@@ -562,7 +562,7 @@ Substituting:
 
 $$
 R_T=
-\sum_{i\ne i^*}
+\sum_{i\ne i^{\ast}}
 \Delta_i
 \left[
 \frac{T_0}{d}
@@ -575,9 +575,9 @@ Expanding:
 
 $$
 R_T=
-\frac{T_0}{d}\sum_{i\ne i^*}\Delta_i
+\frac{T_0}{d}\sum_{i\ne i^{\ast}}\Delta_i
 +
-(T-T_0)\sum_{i\ne i^*}
+(T-T_0)\sum_{i\ne i^{\ast}}
 \Delta_iP(\hat i=i)
 $$
 
@@ -587,9 +587,9 @@ $$
 \begin{aligned}
 R_T
 \leq {}&
-\frac{T_0}{d}\sum_{i\ne i^*}\Delta_i\\
+\frac{T_0}{d}\sum_{i\ne i^{\ast}}\Delta_i\\
 &+
-2(T-T_0)\sum_{i\ne i^*}
+2(T-T_0)\sum_{i\ne i^{\ast}}
 \Delta_i
 e^{-T_0\Delta_i^2/(2d)}
 \end{aligned}
@@ -606,7 +606,7 @@ $$
 Therefore:
 
 $$
-\sum_{i\ne i^*}\Delta_i\leq d
+\sum_{i\ne i^{\ast}}\Delta_i\leq d
 $$
 
 Also, since $\Delta_i\geq\Delta$:
@@ -701,7 +701,7 @@ Therefore:
 
 $$
 \boxed{
-T_0^*=
+T_0^{\ast}=
 \frac{2d}{\Delta^2}
 \ln(T\Delta^2)
 }
@@ -725,7 +725,7 @@ $$
 At the optimum:
 
 $$
-e^{-T_0^*\Delta^2/(2d)}
+e^{-T_0^{\ast}\Delta^2/(2d)}
 =
 \frac{1}{T\Delta^2}
 $$
@@ -779,13 +779,13 @@ If the best and second-best arms are very close, we need substantially more expl
 Recall:
 
 $$
-\Delta=\min_{i\ne i^*}(\mu_i-\mu^*)
+\Delta=\min_{i\ne i^{\ast}}(\mu_i-\mu^{\ast})
 $$
 
 The optimal exploration budget depends on $\Delta$:
 
 $$
-T_0^*=
+T_0^{\ast}=
 \frac{2d}{\Delta^2}\ln(T\Delta^2)
 $$
 
@@ -1049,14 +1049,14 @@ The professor's derivation follows this sequence:
 1. Define the suboptimality gap:
 
    $$
-   \Delta_i=\mu_i-\mu^*
+   \Delta_i=\mu_i-\mu^{\ast}
    $$
 
 2. If a suboptimal arm is selected, its empirical mean must be smaller than the optimal arm's empirical mean:
 
    $$
    P(\hat i=i)
-   \leq P(\hat\mu_i\leq\hat\mu^*)
+   \leq P(\hat\mu_i\leq\hat\mu^{\ast})
    $$
 
 3. Introduce the midpoint between the two true means.
@@ -1082,7 +1082,7 @@ The professor's derivation follows this sequence:
 8. Use the union bound over all suboptimal arms:
 
    $$
-   P(\hat i\ne i^*)
+   P(\hat i\ne i^{\ast})
    \leq
    2d e^{-T_0\Delta^2/(2d)}
    $$
@@ -1101,9 +1101,9 @@ The professor's derivation follows this sequence:
 
 | Concept | Formula |
 |---|---|
-| Suboptimality gap | $\Delta_i=\mu_i-\mu^*$ |
-| Minimum gap | $\Delta=\min_{i\ne i^*}\Delta_i$ |
-| Event inclusion | $P(\hat i=i)\leq P(\hat\mu_i\leq\hat\mu^*)$ |
+| Suboptimality gap | $\Delta_i=\mu_i-\mu^{\ast}$ |
+| Minimum gap | $\Delta=\min_{i\ne i^{\ast}}\Delta_i$ |
+| Event inclusion | $P(\hat i=i)\leq P(\hat\mu_i\leq\hat\mu^{\ast})$ |
 | Individual selection probability | $2e^{-T_0\Delta_i^2/(2d)}$ |
 | Probability of any wrong selection | $2d e^{-T_0\Delta^2/(2d)}$ |
 | Regret before optimization | $T_0+2Td e^{-T_0\Delta^2/(2d)}$ |
