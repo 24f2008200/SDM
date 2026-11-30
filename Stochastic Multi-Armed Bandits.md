@@ -214,21 +214,19 @@ $$
 B=\left\{abc\right\}
 $$
 
-ok
 $$
-\Bigl\{cdf\Bigr\}
+\{ cdf \}
 $$
-ok
 
 $$
 B=
-\left\{
+\{
 \hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}
-\right\}
+\}
 \cup
-\left\{
+\{
 \hat\mu^*\geq\mu^*+\frac{\Delta_i}{2}
-\right\}
+\}
 $$
 
 In words, event $B$ says that at least one of two things has happened:
