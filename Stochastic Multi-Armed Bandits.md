@@ -211,14 +211,14 @@ $$
 Now introduce another event:
 
 $$
-B=
-\left{
-\hat\mu_i\leq\mu_i-\frac{\Delta_i}{2}
-\right}
-\cup
-\left{
-\hat\mu^{\ast}\geq\mu^{\ast}+\frac{\Delta_i}{2}
-\right}
+B =
+\Bigl\{
+\hat{\mu}_i \leq \mu_i - \frac{\Delta_i}{2}
+\Bigr\}
+\;\cup\;
+\Bigl\{
+\hat{\mu}^{*} \geq \mu^{*} + \frac{\Delta_i}{2}
+\Bigr\}
 $$
 
 In words, event $B$ says that at least one of two things has happened:
