@@ -211,8 +211,14 @@ $$
 Now introduce another event:
 
 $$
-B=\left{abc\right}
+B=\left\{abc\right\}
 $$
+
+ok
+$$
+\Bigl\{cdf\Bigr\}
+$$
+ok
 
 $$
 B=
@@ -438,14 +444,8 @@ $$
 we obtain the professor's first important result:
 
 $$
-\boxed{
-P(\hat i=i)
-\leq
-2\exp\left(
--\frac{T_0\Delta_i^2}{2d}
-\right)
-}
-\tag{3}
+P(\hat{i}=i)
+\leq 2\exp\left(-\frac{T_0\Delta_i^2}{2d}\right)
 $$
 
 This is the probability that a particular suboptimal arm is selected.
