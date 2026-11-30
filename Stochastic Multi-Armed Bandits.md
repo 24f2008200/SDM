@@ -108,7 +108,7 @@ times.
 For each arm, calculate its empirical mean:
 
 $$
-\hat\mu_i=
+\hat\mu_{i}=
 \frac{1}{m}\sum_{j=1}^{m}L_{i,j}
 $$
 
@@ -118,7 +118,7 @@ Select the arm with the smallest empirical mean:
 
 $$
 \boxed{
-\hat i=\arg\min_i\hat\mu_i
+\hat i=\arg\min_i\hat\mu_{i}
 }
 $$
 
@@ -153,7 +153,7 @@ Therefore:
 $$
 \{\hat i=i\}
 \subseteq
-\{\hat\mu_i\leq\hat\mu_{i^{\ast}}\}
+\{\hat\mu_{i}\leq\hat\mu_{i^{\ast}}\}
 $$
 
 Consequently:
@@ -162,7 +162,7 @@ $$
 \boxed{
 P(\hat i=i)
 \leq
-P(\hat\mu_i\leq\hat\mu_{i^{\ast}})
+P(\hat\mu_{i}\leq\hat\mu_{i^{\ast}})
 }
 \tag{1}
 $$
@@ -205,20 +205,20 @@ $$
 We are interested in the event:
 
 $$
-A=\{\hat\mu_i\leq\hat\mu^{\ast}\}
+A=\{\hat\mu_{i}\leq\hat\mu^{\ast}\}
 $$
 
 Now introduce another event:
 
 $$
-B =
-\Bigl\{
-\hat{\mu}_i \leq \mu_i - \frac{\Delta_i}{2}
-\Bigr\}
-\;\cup\;
-\Bigl\{
-\hat{\mu}^{*} \geq \mu^{*} + \frac{\Delta_i}{2}
-\Bigr\}
+B=
+\left\{
+\hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}
+\right\}
+\cup
+\left\{
+\hat\mu^*\geq\mu^*+\frac{\Delta_i}{2}
+\right\}
 $$
 
 In words, event $B$ says that at least one of two things has happened:
@@ -241,7 +241,7 @@ Suppose $B$ does not happen.
 Then neither of the two deviations has occurred:
 
 $$
-\hat\mu_i>\mu_i-\frac{\Delta_i}{2}
+\hat\mu_{i}>\mu_i-\frac{\Delta_i}{2}
 $$
 
 and
@@ -253,17 +253,13 @@ $$
 Adding the inequalities:
 
 $$
-\hat\mu_i+\hat\mu^{\ast}
->
-\mu_i+\mu^{\ast}-\frac{\Delta_i}{2}
+\hat\mu_{i}+\hat\mu^{\ast}>\mu_i+\mu^{\ast}-\frac{\Delta_i}{2}
 $$
 
 More directly, using the two individual inequalities:
 
 $$
-\hat\mu_i
->
-\mu_i-\frac{\Delta_i}{2}
+\hat\mu_{i}>\mu_i-\frac{\Delta_i}{2}
 $$
 
 $$
@@ -275,7 +271,7 @@ $$
 Since $\mu_i=\mu^{\ast}+\Delta_i$,
 
 $$
-\hat\mu_i
+\hat\mu_{i}
 >
 \mu^{\ast}+\frac{\Delta_i}{2}
 >
@@ -285,7 +281,7 @@ $$
 Therefore:
 
 $$
-\hat\mu_i>\hat\mu^{\ast}
+\hat\mu_{i}>\hat\mu^{\ast}
 $$
 
 which means event $A$ cannot happen.
@@ -314,10 +310,10 @@ Therefore:
 
 $$
 \boxed{
-P(\hat\mu_i\leq\hat\mu^{\ast})
+P(\hat\mu_{i}\leq\hat\mu^{\ast})
 \leq
 P\left(
-\hat\mu_i-\mu_i\leq-\frac{\Delta_i}{2}
+\hat\mu_{i}-\mu_i\leq-\frac{\Delta_i}{2}
 \right)
 +
 P\left(
@@ -371,7 +367,7 @@ We have:
 
 $$
 P\left(
-\hat\mu_i-\mu_i\leq-\frac{\Delta_i}{2}
+\hat\mu_{i}-\mu_i\leq-\frac{\Delta_i}{2}
 \right)
 $$
 
@@ -386,7 +382,7 @@ Then:
 $$
 \begin{aligned}
 P\left(
-\hat\mu_i-\mu_i\leq-\frac{\Delta_i}{2}
+\hat\mu_{i}-\mu_i\leq-\frac{\Delta_i}{2}
 \right)
 &\leq
 e^{-2m(\Delta_i/2)^2}\\
@@ -412,7 +408,7 @@ $$
 Substituting into equation (2):
 
 $$
-P(\hat\mu_i\leq\hat\mu^{\ast})
+P(\hat\mu_{i}\leq\hat\mu^{\ast})
 \leq
 e^{-m\Delta_i^2/2}
 +
@@ -1056,7 +1052,7 @@ The professor's derivation follows this sequence:
 
    $$
    P(\hat i=i)
-   \leq P(\hat\mu_i\leq\hat\mu^{\ast})
+   \leq P(\hat\mu_{i}\leq\hat\mu^{\ast})
    $$
 
 3. Introduce the midpoint between the two true means.
@@ -1103,7 +1099,7 @@ The professor's derivation follows this sequence:
 |---|---|
 | Suboptimality gap | $\Delta_i=\mu_i-\mu^{\ast}$ |
 | Minimum gap | $\Delta=\min_{i\ne i^{\ast}}\Delta_i$ |
-| Event inclusion | $P(\hat i=i)\leq P(\hat\mu_i\leq\hat\mu^{\ast})$ |
+| Event inclusion | $P(\hat i=i)\leq P(\hat\mu_{i}\leq\hat\mu^{\ast})$ |
 | Individual selection probability | $2e^{-T_0\Delta_i^2/(2d)}$ |
 | Probability of any wrong selection | $2d e^{-T_0\Delta^2/(2d)}$ |
 | Regret before optimization | $T_0+2Td e^{-T_0\Delta^2/(2d)}$ |
