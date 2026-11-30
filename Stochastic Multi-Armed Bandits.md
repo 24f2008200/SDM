@@ -210,23 +210,17 @@ $$
 
 Now introduce another event:
 
-$$
-B=\left\{abc\right\}
-$$
 
-$$
-\{ cdf \}
-$$
 
 $$
 B=
-\{
+{
 \hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}
-\}
+}
 \cup
-\{
+{
 \hat\mu^{\ast}\geq\mu^{\ast}+\frac{\Delta_i}{2}
-\}
+}
 $$
 
 In words, event $B$ says that at least one of two things has happened:
