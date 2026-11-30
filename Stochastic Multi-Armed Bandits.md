@@ -225,7 +225,7 @@ B=
 \}
 \cup
 \{
-\hat\mu^*\geq\mu^*+\frac{\Delta_i}{2}
+\hat\mu^{\ast}\geq\mu^{\ast}+\frac{\Delta_i}{2}
 \}
 $$
 
