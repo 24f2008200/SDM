@@ -211,7 +211,7 @@ $$
 Now introduce another event:
 
 $$
-B=\left{\hat\mu_{i}\leq\mu_i-\frac{\Delta_i}{2}\right}
+B=\left{abc\right}
 $$
 
 $$
