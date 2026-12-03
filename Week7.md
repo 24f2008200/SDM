@@ -385,17 +385,21 @@ $$
 * The estimate is now slightly **biased downwards** (optimistic), hence "implicit exploration": rarely-played arms are penalised less.
 * Everything else (Hedge update, normalisation) is as in EXP3; $\gamma$ is tuned (in the analysis $\gamma\propto\eta$).
 * **Guarantee (stated, not proved in the lecture):** with probability $\ge1-\delta$,
+
 $$
 R_T\ \lesssim\ 4\sqrt{T\,d\ln d}+\Big(2\sqrt{\tfrac{Td}{\ln d}}+1\Big)\ln\frac2\delta\ =\ O(\sqrt{Td\ln d})
 $$
+
 *(the transcript garbles the formula; this is the form from Neu's paper as I recall it, so verify before quoting exact constants)*. The first term is the usual EXP3 rate; the second is a **confidence penalty**, growing only like $\ln(2/\delta)$. For a fixed confidence level the order is still $\sqrt{Td\ln d}$.
 * Interpretation: run the game many times (e.g. $10^6$ plays of $T$ rounds each); with $\delta=0.01$ about $99\%$ of runs have regret under the bound, with a multiplicative constant of order $\ln 200$.
 
 ### 13.2 EXP3.P (explicit exploration; earlier line of work)
 Mix the EXP3 distribution with the uniform distribution:
+
 $$
 p_{t,i}=(1-\gamma)\frac{w_{t,i}}{\sum_jw_{t,j}}+\frac\gamma d .
 $$
+
 * With prob. $\gamma$ you **explore uniformly at random**; every arm has $p_{t,i}\ge\gamma/d$, so $1/p_{t,i}\le d/\gamma$.
 * The loss estimate must also be modified (biased upward slightly); the lecture skips the details.
 * Also gives a high-probability bound. **EXP3-IX is preferred** because it needs only one tiny change.
