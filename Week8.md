@@ -279,10 +279,12 @@ $$
 * $\mathbb E\hat y_{t,l}=\langle a_{t,l},\ell_t\rangle$ = expert's expected loss.
 * Second-moment term: by Jensen (each $a_{t,l}$ is a distribution), $\langle a_{t,l},\hat\ell_t\rangle^2\le\langle a_{t,l},\hat\ell_t^{\,2}\rangle$, so $\sum_lq_{t,l}\hat y_{t,l}^2\le\langle p_t,\hat\ell_t^{\,2}\rangle$, whose expectation is $\sum_i\ell_{t,i}^2\le d$ (the EXP3 cancellation).
 
-Hence $R_T\le\frac{\ln L}{\eta}+\frac{\eta Td}{2}$, and with $\eta^*=\sqrt{\frac{2\ln L}{Td}}$:
+Hence $R_T\le\frac{\ln L}{\eta}+\frac{\eta Td}{2}$, and with $\eta^*=\sqrt{\frac{2\ln L}{Td}}$:-
+
 $$
 R_T\le\sqrt{2\,T\,d\,\ln L}.
 $$
+
 Compare with the naive algorithm's $\sqrt{2TL\ln L}$: the dependence on the number of experts drops from $\sqrt L$ to $\sqrt{\ln L}$ and instead the number of **arms** appears. *(Numerically checked in the code; the official analysis is the next lecture, so treat constants as mine.)*
 
 ---
