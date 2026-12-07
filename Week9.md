@@ -84,6 +84,7 @@ In round $t$ you suffer $\mu_{I_t}$ in expectation, whereas the best arm would c
 $$
 R_T=\mathbb E\sum_{t=1}^T\big(\mu_{I_t}-\mu_{i^{\ast}}\big).
 $$
+
 (If the arm you pull is the best one, the term is $0$.)
 
 ### 3.3 Grouping by arm
@@ -292,6 +293,7 @@ $$
 \Rightarrow\ e^{-T_0\Delta^2/(2d)}=\frac1{T\Delta^2}\ \Rightarrow\ 
 \boxed{\ T_0^{\ast}=\frac{2d}{\Delta^2}\,\ln\!\big(T\Delta^2\big)\ }
 $$
+
 (requires $T\Delta^2>1$ so that $T_0^{\ast}>0$; $g$ is convex, so this is the minimum.)
 
 **Plug back in.** $\ \dfrac{T_0^{\ast}}{d}=\dfrac2{\Delta^2}\ln(T\Delta^2)$, and $\ 2T\,e^{-T_0^{\ast}\Delta^2/(2d)}=\dfrac{2T}{T\Delta^2}=\dfrac2{\Delta^2}$. So $g(T_0^{\ast})=\dfrac{2}{\Delta^2}\big(\ln(T\Delta^2)+1\big)$ and multiplying by $d$:
