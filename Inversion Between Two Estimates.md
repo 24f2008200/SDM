@@ -52,6 +52,7 @@ $$
 $$
 
 **Variance** (independence across $i$):
+
 $$
 \mathrm{Var}(\hat m_k) = \frac1{n^2}\sum_{i=1}^n \mathrm{Var}(X_{k,i}) = \frac{v_k}{n}.
 $$
