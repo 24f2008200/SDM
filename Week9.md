@@ -71,14 +71,16 @@
 ## 3. Regret and its decomposition over arms
 
 ### 3.1 Regret
+
 $$
-R_T=\mathbb E\Big[\sum_{t=1}^T\ell_{t,I_t}\Big]-\min_{i}\sum_{t=1}^T\mathbb E[\ell_{t,i}]
-=\mathbb E\Big[\sum_{t=1}^T\mu_{I_t}\Big]-T\,\mu_{i^{\ast}}
+R_T=\mathbb E\Big[\sum_{t=1}^T\ell_{t,I_t}\Big]-\min_{i}\sum_{t=1}^T\mathbb E[\ell_{t,i}]=\mathbb E\Big[\sum_{t=1}^T\mu_{I_t}\Big]-T\,\mu_{i^{\ast}}
 $$
+
 (here the benchmark is the expected loss of the best arm, $\mu_{i^{\ast}}=\min_i\mu_i$).
 
 ### 3.2 Round-by-round form
 In round $t$ you suffer $\mu_{I_t}$ in expectation, whereas the best arm would cost $\mu_{i^{\ast}}$:
+
 $$
 R_T=\mathbb E\sum_{t=1}^T\big(\mu_{I_t}-\mu_{i^{\ast}}\big).
 $$
@@ -125,10 +127,13 @@ Regret cannot be zero (a zero-regret algorithm would always pull the best arm wi
 
 **Phase 1 — Explore ($T_0$ rounds).** Play **each arm $m=T_0/d$ times**, in any order (every pull is an independent i.i.d. sample, so order is irrelevant).
 At the end compute, for each arm $i$,
+
 $$
 \hat\mu_i=\frac1m\sum_{\text{pulls of }i\text{ in exploration}}\ell_{t,i}\qquad(\text{empirical mean loss}).
 $$
+
 **Choose:**
+
 $$
 \hat\imath=\arg\min_{i\in[d]}\hat\mu_i\qquad(\text{the arm that }\textit{looks}\text{ best so far; not necessarily }i^{\ast}).
 $$
@@ -160,19 +165,25 @@ $$
 Fix a suboptimal arm $i\ne i^{\ast}$.
 
 If $\hat\imath=i$, then $i$ has the smallest empirical mean, in particular
+
 $$
 \hat\mu_i\le\hat\mu_{i^{\ast}}.
 $$
+
 So $\{\hat\imath=i\}\subseteq\{\hat\mu_i\le\hat\mu_{i^{\ast}}\}$ and therefore
+
 $$
 \Pr[\hat\imath=i]\le\Pr[\hat\mu_i\le\hat\mu_{i^{\ast}}].
 $$
+
+
 (The converse inclusion is **false**: $\hat\mu_i<\hat\mu_{i^{\ast}}$ doesn't make $i$ the winner, since some third arm $j$ may be even smaller. That is why we only get an inequality, "the bigger set has the bigger probability".)
 
 ### 6.3 Step 2: the awkward probability and the midpoint trick
 $\Pr[\hat\mu_i\le\hat\mu_{i^{\ast}}]$ compares **two random quantities**. Standard concentration inequalities control **one random quantity against its own (non-random) mean**, not two random variables against each other. So we **convert** the event.
 
 Define the events
+
 $$
 \begin{aligned}
 A&:\ \hat\mu_i\le\hat\mu_{i^{\ast}}\quad(\text{the bad empirical reversal}),\\
@@ -180,54 +191,68 @@ B&:\ \Big(\hat\mu_i\le\mu_i-\tfrac{\Delta_i}{2}\Big)\ \ \text{or}\ \ \Big(\hat\m
 \end{aligned}
 $$
 
-**Picture.** On the $[0,1]$ line, $\mu_{i^{\ast}}$ and $\mu_i=\mu_{i^{\ast}}+\Delta_i$ are $\Delta_i$ apart, and the **midpoint** is $\mu_{i^{\ast}}+\frac{\Delta_i}2=\mu_i-\frac{\Delta_i}2$. Event $B$ says: *either $\hat\mu_i$ fell at least $\frac{\Delta_i}2$ **below** $\mu_i$ (past the midpoint towards $\mu_{i^{\ast}}$), or $\hat\mu_{i^{\ast}}$ rose at least $\frac{\Delta_i}2$ **above** $\mu_{i^{\ast}}$ (past the midpoint towards $\mu_i$)*. i.e. at least one of the two empirical means is "badly estimated" by half a gap.
+**Picture.** On the $[0,1]$ line, $\mu_{i^{\ast}}$ and $\mu_i=\mu_{i^{\ast}}+\Delta_i$ are $\Delta_i$ apart, and the **midpoint** is $\mu_{i^{\ast}}+\frac{\Delta_i}2=\mu_i-\frac{\Delta_i}2$. Event $B$ says: either $\hat\mu_i$ fell at least $\frac{\Delta_i}2$ **below** $\mu_i$ (past the midpoint towards $\mu_{i^{\ast}}$), or $\hat\mu_{i^{\ast}}$ rose at least $\frac{\Delta_i}2$ **above** $\mu_{i^{\ast}}$ (past the midpoint towards $\mu_i$). i.e. at least one of the two empirical means is "badly estimated" by half a gap.
 
 **Claim: $A\Rightarrow B$.** Prove the contrapositive $\neg B\Rightarrow\neg A$. Suppose $B$ fails:
+
 $$
 \hat\mu_i>\mu_i-\tfrac{\Delta_i}2\quad\text{and}\quad\hat\mu_{i^{\ast}}<\mu_{i^{\ast}}+\tfrac{\Delta_i}2 .
 $$
+
 Subtract the second from the first:
+
 $$
 \hat\mu_i-\hat\mu_{i^{\ast}}>\big(\mu_i-\mu_{i^{\ast}}\big)-\tfrac{\Delta_i}2-\tfrac{\Delta_i}2=\Delta_i-\Delta_i=0,
 $$
+
 so $\hat\mu_i>\hat\mu_{i^{\ast}}$, i.e. $A$ **fails**. $\blacksquare$ (Checked numerically in the code.)
 
 Hence
+
 $$
 \Pr[A]\le\Pr[B]=\Pr\Big[\hat\mu_i\le\mu_i-\tfrac{\Delta_i}2\ \text{ or }\ \hat\mu_{i^{\ast}}\ge\mu_{i^{\ast}}+\tfrac{\Delta_i}2\Big].
 $$
 
 ### 6.4 Step 3: now each event concerns one empirical mean and its own expectation
 $\hat\mu_i$ is the average of $m=T_0/d$ i.i.d. samples of mean $\mu_i$, so by linearity
+
 $$
 \mathbb E[\hat\mu_i]=\frac1m\sum_{s=1}^m\mathbb E[\ell_{s,i}]=\frac1m\cdot m\,\mu_i=\mu_i,
 $$
+
 and likewise $\mathbb E[\hat\mu_{i^{\ast}}]=\mu_{i^{\ast}}$. So $B$ says: $\hat\mu_i$ is far (by $\frac{\Delta_i}2$) below its **own mean**, or $\hat\mu_{i^{\ast}}$ is far above **its own mean**.
 
 ### 6.5 Step 4: union bound
 With $E_1:\ \hat\mu_i\le\mu_i-\frac{\Delta_i}2$ and $E_2:\ \hat\mu_{i^{\ast}}\ge\mu_{i^{\ast}}+\frac{\Delta_i}2$:
+
 $$
 \Pr[E_1\cup E_2]=\Pr[E_1]+\Pr[E_2]-\Pr[E_1\cap E_2]\le\Pr[E_1]+\Pr[E_2].
 $$
+
 (Both can occur at once; we don't need that case, the inequality drops the intersection.)
 
 ### 6.6 Step 5: Hoeffding's inequality (used, not proved)
 **One-sided Hoeffding.** If $X_1,\dots,X_m$ are independent with values in $[0,1]$ and $\bar X=\frac1m\sum X_s$, then for any $\varepsilon>0$
+
 $$
 \Pr\big[\bar X\le\mathbb E\bar X-\varepsilon\big]\le e^{-2m\varepsilon^2},\qquad
 \Pr\big[\bar X\ge\mathbb E\bar X+\varepsilon\big]\le e^{-2m\varepsilon^2}.
 $$
+
 It captures both effects: **how far** you care about ($\varepsilon$) and **how many samples** you averaged ($m$): the probability of a large deviation decays **exponentially** in $m\varepsilon^2$ (flip a coin once vs a thousand times). For losses in $[0,B]$ the exponent becomes $-2m\varepsilon^2/B^2$.
 
 Apply with $\varepsilon=\frac{\Delta_i}2$ and $m=\frac{T_0}d$ (arm $i^{\ast}$ is also pulled $\frac{T_0}d$ times, so **the same bound** holds for both events):
+
 $$
 \Pr[E_1],\ \Pr[E_2]\le\exp\!\Big(-2\cdot\frac{T_0}{d}\cdot\frac{\Delta_i^2}{4}\Big)=\exp\!\Big(-\frac{T_0\,\Delta_i^2}{2d}\Big).
 $$
 
 ### 6.7 Key lemma
+
 $$
 \boxed{\ \Pr[\hat\imath=i]\ \le\ 2\exp\!\Big(-\frac{T_0\,\Delta_i^2}{2d}\Big)\qquad(i\ne i^{\ast})\ }
 $$
+
 **Chain of inequalities:** $\Pr[\hat\imath=i]\le\Pr[A]\le\Pr[B]\le\Pr[E_1]+\Pr[E_2]\le2e^{-T_0\Delta_i^2/(2d)}$.
 
 * **Reading:** the chance that a bad arm wins the exploration **shrinks exponentially** in the exploration budget per arm ($T_0/d$) and in the squared gap.
@@ -240,6 +265,7 @@ Using $\mathbb E[N_i]=\frac{T_0}d+(T-T_0)\Pr[\hat\imath=i]\le\frac{T_0}d+T\Pr[\h
 $$
 R_T=\sum_{i\ne i^{\ast}}\Delta_i\,\mathbb E[N_i]\ \le\ \sum_{i\ne i^{\ast}}\Delta_i\frac{T_0}{d}+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)} .
 $$
+
 Now simplify with
 * $\Delta_i\ge\Delta=\min_{i\ne i^{\ast}}\Delta_i$ so $e^{-T_0\Delta_i^2/(2d)}\le e^{-T_0\Delta^2/(2d)}$ (the exponent is smaller for a smaller gap, so the bound with $\Delta$ is larger/safe);
 * $\sum_{i\ne i^{\ast}}\Delta_i\le d$ (at most $d-1$ gaps, each $\le1$ since means lie in $[0,1]$).
@@ -261,6 +287,7 @@ Minimise $g(T_0)=\dfrac{T_0}{d}+2T\,e^{-T_0\Delta^2/(2d)}$ (the factor $d$ in fr
 $$
 g'(T_0)=\frac1d-2T\cdot\frac{\Delta^2}{2d}\,e^{-T_0\Delta^2/(2d)}=\frac1d\Big(1-T\Delta^2e^{-T_0\Delta^2/(2d)}\Big)=0
 $$
+
 $$
 \Rightarrow\ e^{-T_0\Delta^2/(2d)}=\frac1{T\Delta^2}\ \Rightarrow\ 
 \boxed{\ T_0^{\ast}=\frac{2d}{\Delta^2}\,\ln\!\big(T\Delta^2\big)\ }
