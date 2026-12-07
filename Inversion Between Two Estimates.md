@@ -39,7 +39,7 @@ This is exact for any model. The remaining sections get closed forms.
 ## 3. Moments of the estimators
 
 Assume each $\hat m_k$ is the sample mean of $n$ i.i.d. observations $X_{k,i}$ with
-$\mathbb E[X_k] = m_k$ and $\mathrmVar}(X_k) = v_k$:
+$\mathbb{E}[X_k] = m_k$ and $\mathrm{Var}(X_k) = v_k$:
 
 $$
 \hat m_k = \frac1n\sum_{i=1}^n X_{k,i}.
