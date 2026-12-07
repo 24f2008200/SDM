@@ -39,7 +39,7 @@ This is exact for any model. The remaining sections get closed forms.
 ## 3. Moments of the estimators
 
 Assume each $\hat m_k$ is the sample mean of $n$ i.i.d. observations $X_{k,i}$ with
-$\mathbb E[X_k] = m_k$ and $\operatorname{Var}(X_k) = v_k$:
+$\mathbb E[X_k] = m_k$ and $\mathrmVar}(X_k) = v_k$:
 
 $$
 \hat m_k = \frac1n\sum_{i=1}^n X_{k,i}.
@@ -53,7 +53,7 @@ $$
 
 **Variance** (independence across $i$):
 $$
-\operatorname{Var}(\hat m_k) = \frac1{n^2}\sum_{i=1}^n \operatorname{Var}(X_{k,i}) = \frac{v_k}{n}.
+\mathrm{Var}(\hat m_k) = \frac1{n^2}\sum_{i=1}^n \mathrm{Var}(X_{k,i}) = \frac{v_k}{n}.
 $$
 
 **Mean and variance of $D$:**
@@ -63,7 +63,7 @@ $$
 $$
 
 $$
-\operatorname{Var}(D) = \operatorname{Var}(\hat m_2) + \operatorname{Var}(\hat m_1) - 2\operatorname{Cov}(\hat m_1,\hat m_2).
+\mathrm{Var}(D) = \mathrm{Var}(\hat m_2) + \mathrm{Var}(\hat m_1) - 2\mathrm{Cov}(\hat m_1,\hat m_2).
 $$
 
 For independent samples the covariance is $0$:
