@@ -135,10 +135,8 @@ Substituting into (2) with $d-1\le d$ identical terms:
 
 $$
 R_T \leq
-T_0 + 2T d \sqrt{\frac{d}{eT_0}}
-=
-T_0 + \frac{2T d^{3/2}}{\sqrt{e}} T_0^{-1/2}
-=: g(T_0)
+T_0 + 2T d \sqrt{\frac{d}{eT_0}}=
+T_0 + \frac{2T d^{3/2}}{\sqrt{e}} T_0^{-1/2}=: g(T_0)
 $$
 
 This is the **worst possible regret of ETC with exploration budget $T_0$, over all instances**; it no longer depends on any gap.
@@ -213,10 +211,10 @@ Hence
 
 $$
 R_T \leq
-\min\left\{
+\min\left{
 \frac{2\left(1+\ln(T\Delta^2)\right)}{\Delta},
 \ T\Delta
-\right\}
+\right}
 $$
 
 (The first bound blows up as $\Delta\to0$; the second caps it.)
@@ -225,14 +223,14 @@ $$
 Substitute $x=T\Delta^2$, i.e. $\Delta=\sqrt{x/T}$:
 
 $$
-R_T\le\sqrt T\cdot\min\left\{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\right\}.
+R_T\le\sqrt T\cdot\min\left{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\right}.
 $$
 
 * $\sqrt x$ is **increasing** in $x$; $\frac{2(1+\ln x)}{\sqrt x}$ is **decreasing** (for $x$ beyond a small value).
 * The adversary wants the **minimum of the two to be as large as possible**, which happens where they **cross**:
 * 
 $$
-\frac{2(1+\ln x)}{\sqrt x}=\sqrt x\ \Longleftrightarrow\ x^{\ast}=2\big(1+\ln x^{\ast}\big)\ \Longrightarrow\ x^{\ast}\approx5.36 .
+\frac{2(1+\ln x)}{\sqrt x}=\sqrt x\ \Longleftrightarrow\ x^{\ast}=2\left(1+\ln x^{\ast}\right)\ \Longrightarrow\ x^{\ast}\approx5.36 .
 
 $$
 
