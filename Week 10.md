@@ -73,13 +73,17 @@ $$R_T\le\frac{2d}{\Delta^2}\big(1+\ln(T\Delta^2)\big)=O\Big(\frac{d\ln T}{\Delta
 
 ### 3.1 Starting point: the regret before any tuning
 For every suboptimal arm, exploration costs $\Delta_i\cdot\frac{T_0}{d}$, and the arm wins the exploration with probability at most $2e^{-T_0\Delta_i^2/(2d)}$ (Hoeffding, Week 9), after which it is played for at most $T$ rounds:
+
 $$
 R_T\le\sum_{i\ne i^{\ast}}\Delta_i\frac{T_0}{d}+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}.\tag{1}
 $$
+
 Since the means lie in $[0,1]$, every gap is $\le1$ and $\sum_{i\ne i^{\ast}}\Delta_i\le d-1\le d$, so the first term is at most $T_0$:
+
 $$
 \boxed{\ R_T\ \le\ T_0+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}\ }\tag{2}
 $$
+
 This holds for any $T_0$ and any gaps; it has **not** been tuned yet.
 
 ### 3.2 The game view
@@ -102,35 +106,45 @@ Treat the problem as a game between the **player** (algorithm; controls $T_0$) a
 
 ### 4.1 Step 1: the adversary's best response to a fixed $T_0$
 Given $T_0$, the adversary maximises (2). The term $T_0$ is out of its control (uniform exploration); the adversary controls each $\Delta_i$ in the sum. The sum has $d-1$ terms, one parameter each, so it maximises **each term separately**. Define
+
 $$
 h(x)=x\,e^{-T_0x^2/(2d)},\qquad x\in(0,1].
 $$
+
 $$
 h'(x)=e^{-T_0x^2/(2d)}\Big(1-\frac{T_0}{d}x^2\Big)=0\ \Longrightarrow\ \boxed{\ x^{\ast}=\sqrt{\frac d{T_0}}\ }
 $$
+
 (the exponential never vanishes, so only the bracket can; $x^{\ast}\le1$ whenever $T_0\ge d$). Then
+
 $$
 h(x^{\ast})=\sqrt{\frac d{T_0}}\,e^{-1/2}=\sqrt{\frac{d}{e\,T_0}} .
 $$
+
 **Meaning:** the worst case is *every* suboptimal arm sitting exactly $\sqrt{d/T_0}$ above the best one.
 
 ### 4.2 Step 2: worst-case regret for the chosen $T_0$
 Substituting into (2) with $d-1\le d$ identical terms:
+
 $$
 R_T\le T_0+2T\,d\,\sqrt{\frac d{eT_0}}=T_0+\frac{2\,T\,d^{3/2}}{\sqrt e}\,T_0^{-1/2}=:g(T_0).\tag{3}
 $$
+
 This is the **worst possible regret of ETC with exploration budget $T_0$, over all instances**; it no longer depends on any gap.
 
 ### 4.3 Step 3: the player's best budget
 The player picks $T_0$ to **minimise** $g$. With $C=\frac{2Td^{3/2}}{\sqrt e}$:
+
 $$
 g'(T_0)=1-\frac C2\,T_0^{-3/2}=0\ \Longrightarrow\ T_0^{3/2}=\frac C2=\frac{T\,d^{3/2}}{\sqrt e}
 \ \Longrightarrow\ \boxed{\ T_0^{\ast}=e^{-1/3}\,d\,T^{2/3}\ }
 $$
+
 (convex, so a minimum; the lecture mentions checking the second derivative). In words: the **total** exploration budget is $\Theta(d\,T^{2/3})$, i.e. **each arm is pulled about $e^{-1/3}T^{2/3}$ times** in the exploration phase (round up to an integer; it doesn't change the order). The commit phase gets the remaining $T-T_0^{\ast}$ rounds.
 
 ### 4.4 Step 4: the resulting regret
 Plug $T_0^{\ast}$ back into (3):
+
 $$
 \begin{aligned}
 T_0^{\ast}&=e^{-1/3}\,d\,T^{2/3},\\
@@ -138,6 +152,7 @@ T_0^{\ast}&=e^{-1/3}\,d\,T^{2/3},\\
 &=\frac{2Td^{3/2}}{e^{1/2}}\cdot e^{1/6}d^{-1/2}T^{-1/3}=2\,e^{-1/3}\,d\,T^{2/3}.
 \end{aligned}
 $$
+
 So the two terms are in ratio $1:2$ (not equal, because $T_0$ appears with different powers) and
 
 $$
@@ -155,9 +170,11 @@ $$
 ## 5. Intuition: why the adversary picks $\Delta^{\ast}\approx T^{-1/3}$
 
 After the player commits to $T_0^{\ast}$, the adversary's gap is
+
 $$
 \Delta^{\ast}=\sqrt{\frac d{T_0^{\ast}}}=\sqrt{\frac{d}{e^{-1/3}dT^{2/3}}}=e^{1/6}\,T^{-1/3}=\Theta\big(T^{-1/3}\big).
 $$
+
 Why not an even smaller gap, "to make arms indistinguishable"? Two competing effects:
 
 | Adversary's choice | Chance of committing to the wrong arm | Cost per commit round if wrong | Net effect |
@@ -182,25 +199,34 @@ For $d=2$ there is one suboptimal arm with gap $\Delta$, so $\sum_{i\ne i^{\ast}
 * **Trivial bound:** even if you pull the suboptimal arm in *every* round, you lose $\Delta$ per round: $\ R_T\le T\Delta$.
 
 Hence
+
 $$
 R_T\le\min\Big\{\frac{2\big(1+\ln(T\Delta^2)\big)}{\Delta},\ T\Delta\Big\}.
 $$
+
 (The first bound blows up as $\Delta\to0$; the second caps it.)
 
 ### 6.2 Maximising over the adversary's $\Delta$
 Substitute $x=T\Delta^2$, i.e. $\Delta=\sqrt{x/T}$:
+
 $$
 R_T\le\sqrt T\cdot\min\Big\{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\Big\}.
 $$
+
 * $\sqrt x$ is **increasing** in $x$; $\frac{2(1+\ln x)}{\sqrt x}$ is **decreasing** (for $x$ beyond a small value).
 * The adversary wants the **minimum of the two to be as large as possible**, which happens where they **cross**:
+* 
 $$
 \frac{2(1+\ln x)}{\sqrt x}=\sqrt x\ \Longleftrightarrow\ x^{\ast}=2\big(1+\ln x^{\ast}\big)\ \Longrightarrow\ x^{\ast}\approx5.36 .
+
 $$
+
 So the worst gap is $\Delta^{\ast}=\sqrt{x^{\ast}/T}\approx\dfrac{2.3}{\sqrt T}$ and the worst regret is
+
 $$
 \boxed{\ R_T\le\sqrt{x^{\ast}}\,\sqrt T\approx2.3\sqrt T=O(\sqrt T)\ \ (\text{for }d=2,\ \Delta\text{ known})\ }
 $$
+
 (Numerically $x^{\ast}=5.3567$; checked in the code.)
 
 ### 6.3 What the tuned algorithm does at that worst gap
@@ -255,9 +281,11 @@ Play each arm once (first $d$ rounds). Then, for each round $t=d+1,\dots,T$:
 
 ### 9.3 Relation to ETC's budget
 Expected number of exploratory rounds $=\sum_{t=1}^T\varepsilon_t$. This plays **the role of $T_0$**: choosing the schedule is the analogue of choosing $T_0$.
+
 $$
 \text{e.g. }\varepsilon_t=t^{-1/3}\ \Rightarrow\ \sum_{t\le T}\varepsilon_t\approx\tfrac32T^{2/3}\quad(\text{same order as }T_0^{\ast}\propto T^{2/3}).
 $$
+
 *(The sum is a simple integral estimate, checked numerically in the code.)*
 
 ### 9.4 Regret (stated in the lecture, **not proved**)
