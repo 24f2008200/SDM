@@ -75,13 +75,17 @@ $$R_T\le\frac{2d}{\Delta^2}\big(1+\ln(T\Delta^2)\big)=O\Big(\frac{d\ln T}{\Delta
 For every suboptimal arm, exploration costs $\Delta_i\cdot\frac{T_0}{d}$, and the arm wins the exploration with probability at most $2e^{-T_0\Delta_i^2/(2d)}$ (Hoeffding, Week 9), after which it is played for at most $T$ rounds:
 
 $$
-R_T\le\sum_{i\ne i^{\ast}}\Delta_i\frac{T_0}{d}+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}.\tag{1}
+R_T \leq
+\sum_{i \neq i^{\ast}} \Delta_i \frac{T_0}{d}
++
+2T \sum_{i \neq i^{\ast}} \Delta_i
+\exp\left(-\frac{T_0 \Delta_i^2}{2d}\right)
 $$
 
 Since the means lie in $[0,1]$, every gap is $\le1$ and $\sum_{i\ne i^{\ast}}\Delta_i\le d-1\le d$, so the first term is at most $T_0$:
 
 $$
-\boxed{\ R_T\ \le\ T_0+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}\ }\tag{2}
+ R_T\ \le\ T_0+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}\tag{2}
 $$
 
 This holds for any $T_0$ and any gaps; it has **not** been tuned yet.
