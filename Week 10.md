@@ -85,7 +85,10 @@ $$
 Since the means lie in $[0,1]$, every gap is $\le1$ and $\sum_{i\ne i^{\ast}}\Delta_i\le d-1\le d$, so the first term is at most $T_0$:
 
 $$
- R_T\ \le\ T_0+2T\sum_{i\ne i^{\ast}}\Delta_i\,e^{-T_0\Delta_i^2/(2d)}\tag{2}
+R_T \leq
+T_0 +
+2T \sum_{i \neq i^{\ast}} \Delta_i
+\exp\left(-\frac{T_0 \Delta_i^2}{2d}\right)
 $$
 
 This holds for any $T_0$ and any gaps; it has **not** been tuned yet.
@@ -131,7 +134,11 @@ $$
 Substituting into (2) with $d-1\le d$ identical terms:
 
 $$
-R_T\le T_0+2T\,d\,\sqrt{\frac d{eT_0}}=T_0+\frac{2\,T\,d^{3/2}}{\sqrt e}\,T_0^{-1/2}=:g(T_0).\tag{3}
+R_T \leq
+T_0 + 2T d \sqrt{\frac{d}{eT_0}}
+=
+T_0 + \frac{2T d^{3/2}}{\sqrt{e}} T_0^{-1/2}
+=: g(T_0)
 $$
 
 This is the **worst possible regret of ETC with exploration budget $T_0$, over all instances**; it no longer depends on any gap.
@@ -205,7 +212,11 @@ For $d=2$ there is one suboptimal arm with gap $\Delta$, so $\sum_{i\ne i^{\ast}
 Hence
 
 $$
-R_T\le\min\Big\{\frac{2\big(1+\ln(T\Delta^2)\big)}{\Delta},\ T\Delta\Big\}.
+R_T \leq
+\min\left\{
+\frac{2\left(1+\ln(T\Delta^2)\right)}{\Delta},
+\ T\Delta
+\right\}
 $$
 
 (The first bound blows up as $\Delta\to0$; the second caps it.)
@@ -214,7 +225,7 @@ $$
 Substitute $x=T\Delta^2$, i.e. $\Delta=\sqrt{x/T}$:
 
 $$
-R_T\le\sqrt T\cdot\min\Big\{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\Big\}.
+R_T\le\sqrt T\cdot\min\left\{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\right\}.
 $$
 
 * $\sqrt x$ is **increasing** in $x$; $\frac{2(1+\ln x)}{\sqrt x}$ is **decreasing** (for $x$ beyond a small value).
@@ -435,10 +446,18 @@ The proof is "not hard" (same style as ETC's: tune the schedule, play player-vs-
 1. **Garbled algebra at the end of the gap-independent derivation.** The transcript's exponent bookkeeping ("$2T^{2/3}$ ... $e^{-2/3}$ ...") is hard to follow. Recomputed here: $T_0^{\ast}=e^{-1/3}dT^{2/3}$, second term $=2e^{-1/3}dT^{2/3}$, total $3e^{-1/3}dT^{2/3}=O(dT^{2/3})$ (the lecture's summary "order of $d\,T^{2/3}$" agrees).
 2. **Comparison with my Week 9 preview.** In the Week 9 notes (§9) I mentioned a sharper gap-independent bound $O\big(T^{2/3}(d\ln T)^{1/3}\big)$ obtained by cutting arms at a gap threshold $\varepsilon$ **(beyond the lecture)**. The lecture's $O(dT^{2/3})$ is cruder in $d$ (it uses $d-1\le d$ identical worst-case terms) but has no $\ln T$; both are valid upper bounds with the same $T^{2/3}$ rate. For quizzes, quote the **lecture's** $O(dT^{2/3})$.
 3. **Where the regret is summed.** In (1)–(2) the lecture bounds $\sum_{i\ne i^{\ast}}\Delta_i\le d$ in the **first** term only; the second term keeps $\Delta_i$ inside the sum (needed for the adversary's optimisation).
-4. **Known-gap bound for $d=2$.** The lecture writes the tuned bound as "$2(1+\ln T\Delta^2)/\Delta$" after cancelling one $\Delta$ against $\Delta^2$; this relies on $\sum_{i\ne i^{\ast}}\Delta_i=\Delta$ (only one suboptimal arm). For general $d$ the sum stays.
+4. **Known-gap bound for $d=2$.** The lecture writes the tuned bound as $2(1+\ln T\Delta^2)/\Delta$  after cancelling one $\Delta$ against $\Delta^2$; this relies on $\sum_{i\ne i^{\ast}}\Delta_i=\Delta$ (only one suboptimal arm). For general $d$ the sum stays.
 5. **$T_0^{\ast}$ at the worst known gap exceeds $T$.** The lecture says "order of $T$" (it is $\approx1.25T$). Exploring throughout is allowed (regret then $\approx\frac T2\Delta$).
 6. **$\varepsilon$-greedy schedule exponent.** The transcript says "alpha = 3 ... go down as $1/t$ cubed" but the intended schedule is $\varepsilon_t\propto t^{-1/3}$ (cube **root**), which makes $\sum_t\varepsilon_t\sim T^{2/3}$.
-7. **$\varepsilon$-greedy bounds are quoted from memory in the lecture and are garbled in the transcript.** Gap-dependent: "$(\log T+d)/\Delta^2\cdot\sum_i\Delta_i$"-type; gap-independent: "$d\log d$ to the $1/3$ times $T^{2/3}$". The latter is probably $(d\ln T)^{1/3}T^{2/3}$ (the usual statement) rather than $\ln d$; I did **not** verify these. Safe to remember: *log-type if the gap is known, $T^{2/3}$ if not*.
+7. **$\varepsilon$-greedy bounds are quoted from memory in the lecture and are garbled in the transcript.**
+
+Gap-dependent: $(\log T+d)/\Delta^2 \cdot \sum_i\Delta_i$-type;
+
+Gap-independent: $d\log d$ to the $1/3$ times $T^{2/3}$.
+
+The latter is probably $(d\ln T)^{1/3}T^{2/3}$ (the usual statement) rather than $\ln d$; I did **not** verify these.
+
+Safe to remember: *log-type if the gap is known, $T^{2/3}$ if not*.
 8. **Min–max vs max–min is shown only as upper bounds.** The lecture proves $O(\sqrt T)$ for $d=2$ (known gap) and $O(dT^{2/3})$ (unknown gap) and says the algorithm "has to know the gap to do well"; it does not prove a matching lower bound for ETC.
 9. **Condition $T_0\ge d$** (so that $x^{\ast}=\sqrt{d/T_0}\le1$) is mentioned in passing ("assume $T_0>d$").
 10. **Rounding.** $T_0$ must be an integer multiple of $d$; ceiling/flooring doesn't change the order.
