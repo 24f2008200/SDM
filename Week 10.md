@@ -211,10 +211,10 @@ Hence
 
 $$
 R_T \leq
-\min\left{
+\min\left\{
 \frac{2\left(1+\ln(T\Delta^2)\right)}{\Delta},
-\ T\Delta
-\right}
+T\Delta
+\right\}
 $$
 
 (The first bound blows up as $\Delta\to0$; the second caps it.)
@@ -223,7 +223,12 @@ $$
 Substitute $x=T\Delta^2$, i.e. $\Delta=\sqrt{x/T}$:
 
 $$
-R_T\le\sqrt T\cdot\min\left{\frac{2(1+\ln x)}{\sqrt x},\ \sqrt x\right}.
+R_T \leq
+\sqrt{T}\cdot
+\min\left\{
+\frac{2(1+\ln x)}{\sqrt{x}},
+\sqrt{x}
+\right\}
 $$
 
 * $\sqrt x$ is **increasing** in $x$; $\frac{2(1+\ln x)}{\sqrt x}$ is **decreasing** (for $x$ beyond a small value).
