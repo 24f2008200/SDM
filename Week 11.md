@@ -43,7 +43,21 @@
 | **SE pulls** | $\Delta_k>4b(t)\iff t>\dfrac{8\ln(2dT^2)}{\Delta_k^2}$, so arm $k$ is pulled $\lesssim\dfrac{8\ln(2dT^2)}{\Delta_k^2}$ times |
 | **SE regret** | gap-dependent: $R_T\le8\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+1=O\big(\sum_i\frac{\ln T}{\Delta_i}\big)$; gap-independent: $R_T\le2\sqrt{8dT\ln(2dT^2)}+1=O\big(\sqrt{dT\ln(dT)}\big)$ |
 | **UCB algorithm** | Pull each arm once; then at every round play $\ \arg\max_i\big[\hat\mu_i+b_i(t)\big]$ (reward setting): **no explicit elimination, no phases** |
-| **UCB key step (on $G$)** | if a suboptimal $i$ is played: $\mu_i+2b_i(t)\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^{\ast}}\ge\mu_{i^{\ast}}\Rightarrow\Delta_i\le2b_i(t)\Rightarrow n_i(t-1)\le\dfrac{2\ln(2dT^2)}{\Delta_i^2}$ |
+| **UCB key step (on $G$)** | if a suboptimal $i$ is played: $$
+\mu_i + 2b_i(t)
+\geq \mathrm{UCB}_i
+\geq \mathrm{UCB}_{i^*}
+\geq \mu_{i^*}
+$$
+
+$$
+\Rightarrow \Delta_i \leq 2b_i(t)
+$$
+
+$$
+\Rightarrow n_i(t-1)
+\leq \frac{2\ln(2dT^2)}{\Delta_i^2}
+$$ |
 | **UCB regret** | gap-dependent: $R_T\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_i\Delta_i+1=O\big(\sum\frac{\ln T}{\Delta_i}\big)$; gap-independent: $O\big(\sqrt{dT\ln(dT)}\big)$ (same split argument as SE) |
 | **Big win** | **neither algorithm needs the gaps**, yet both get $\log T$ (gap-dependent) **and** $\sqrt T$ (gap-independent): order-optimal in $T$ (up to logs) |
 | **Principle** | **Optimism in the face of uncertainty** (UCB). Pessimism (LCB) fails: "rich get richer" |
@@ -53,7 +67,7 @@
 1. **Exploring by exploiting information:** the confidence interval of an arm shrinks as it is pulled; an arm is dropped (SE) or implicitly ignored (UCB) as soon as it **cannot be the best**.
 2. **Compare worst case of the empirically best arm with best case of every other arm** (SE): that comparison cannot discard the true best arm on the good event.
 3. **The algorithm never uses $\Delta_i$**, but the **analysis** shows that arm $i$ is pulled only $O(\ln T/\Delta_i^2)$ times — large gaps are dismissed quickly, small gaps hurt little.
-4. **One proof recipe for both:** good event $G$ with $\Pr[G^c]\le1/T$ $\Rightarrow$ pull-count bound per suboptimal arm $\Rightarrow$ $R_T=\sum\Delta_i\mathbb E[N_i]$ $\Rightarrow$ (gap-independent) split arms at a threshold $\varepsilon$.
+4. **One proof recipe for both:** good event $G$ with $\Pr[G^c]\le1/T$ $\$ pull-count bound per suboptimal arm $\Rightarrow$ $R_T=\sum\Delta_i\mathbb E[N_i]$ $\Rightarrow$ (gap-independent) split arms at a threshold $\varepsilon$.
 5. SE and UCB have the **same order** of regret; UCB has the better constant in the bound (2 vs 8) and in practice, and is simpler to implement.
 
 ---
