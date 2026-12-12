@@ -3,9 +3,9 @@
 
 > Continuation of Weeks 1–10. Built from lecture transcript Week_11 (two lectures: Successive Elimination, then UCB).
 > Math is GitHub-flavoured LaTeX (`$...$`, `$$...$$`).
-> Notation: $d$ arms, horizon $T$ (capital $T$ appears inside logarithms), $\mu_i$ = mean of arm $i$, $i^*$ = best arm, $\Delta_i=\lvert\mu_i-\mu_{i^*}\rvert$ (gap), $\hat\mu_i$ = empirical mean, $b$ = confidence radius, $n_i(t)$ = number of pulls of arm $i$ up to round $t$, $G$ = good event, $\ln$ = natural log. Rewards/losses lie in $[0,1]$.
+> Notation: $d$ arms, horizon $T$ (capital $T$ appears inside logarithms), $\mu_i$ = mean of arm $i$, $i^{\ast}$ = best arm, $\Delta_i=\lvert\mu_i-\mu_{i^{\ast}}\rvert$ (gap), $\hat\mu_i$ = empirical mean, $b$ = confidence radius, $n_i(t)$ = number of pulls of arm $i$ up to round $t$, $G$ = good event, $\ln$ = natural log. Rewards/losses lie in $[0,1]$.
 >
-> **Loss vs reward convention (important).** Lecture 1 (Successive Elimination) is presented with **losses** (best arm = smallest mean); Lecture 2 (UCB) with **rewards** (best arm = largest mean, $\Delta_i=\mu_{i^*}-\mu_i$). The notes keep each lecture's convention and show how to convert (§9.3). Items not in the lecture are marked **(beyond the lecture)**.
+> **Loss vs reward convention (important).** Lecture 1 (Successive Elimination) is presented with **losses** (best arm = smallest mean); Lecture 2 (UCB) with **rewards** (best arm = largest mean, $\Delta_i=\mu_{i^{\ast}}-\mu_i$). The notes keep each lecture's convention and show how to convert (§9.3). Items not in the lecture are marked **(beyond the lecture)**.
 
 ---
 
@@ -39,12 +39,12 @@
 | **Good event** | $G=\bigcap_{i,t}\{\lvert\hat\mu_{i,t}-\mu_i\rvert\le b(t)\}$; $\ \Pr[G^c]\le\sum_{t\le T}\sum_{i\le d}2e^{-2tb(t)^2}=\dfrac1T$ (Hoeffding + union bound) |
 | **Bad event costs $\le1$** | regret$\ \le$ regret on $G$ $+\ T\cdot\Pr[G^c]\le$ regret on $G$ $+\ 1$ |
 | **SE algorithm** | Phases: pull every **active** arm once; compute $\hat\imath=\arg\min\hat\mu_j$; **eliminate** $j$ if $\hat\mu_{\hat\imath}+b<\hat\mu_j-b$ (i.e. $\hat\mu_j-\hat\mu_{\hat\imath}>2b$); an eliminated arm never returns; if one arm is left, play it forever |
-| **SE correctness (on $G$)** | the **best arm is never eliminated** ($\hat\mu_{i^*}-\hat\mu_{\hat\imath}\le2b$); a suboptimal arm is eliminated once $\Delta_k>4b(t)$ |
+| **SE correctness (on $G$)** | the **best arm is never eliminated** ($\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\le2b$); a suboptimal arm is eliminated once $\Delta_k>4b(t)$ |
 | **SE pulls** | $\Delta_k>4b(t)\iff t>\dfrac{8\ln(2dT^2)}{\Delta_k^2}$, so arm $k$ is pulled $\lesssim\dfrac{8\ln(2dT^2)}{\Delta_k^2}$ times |
-| **SE regret** | gap-dependent: $R_T\le8\ln(2dT^2)\sum_{i\ne i^*}\frac1{\Delta_i}+1=O\big(\sum_i\frac{\ln T}{\Delta_i}\big)$; gap-independent: $R_T\le2\sqrt{8dT\ln(2dT^2)}+1=O\big(\sqrt{dT\ln(dT)}\big)$ |
+| **SE regret** | gap-dependent: $R_T\le8\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+1=O\big(\sum_i\frac{\ln T}{\Delta_i}\big)$; gap-independent: $R_T\le2\sqrt{8dT\ln(2dT^2)}+1=O\big(\sqrt{dT\ln(dT)}\big)$ |
 | **UCB algorithm** | Pull each arm once; then at every round play $\ \arg\max_i\big[\hat\mu_i+b_i(t)\big]$ (reward setting): **no explicit elimination, no phases** |
-| **UCB key step (on $G$)** | if a suboptimal $i$ is played: $\mu_i+2b_i(t)\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^*}\ge\mu_{i^*}\Rightarrow\Delta_i\le2b_i(t)\Rightarrow n_i(t-1)\le\dfrac{2\ln(2dT^2)}{\Delta_i^2}$ |
-| **UCB regret** | gap-dependent: $R_T\le2\ln(2dT^2)\sum_{i\ne i^*}\frac1{\Delta_i}+\sum_i\Delta_i+1=O\big(\sum\frac{\ln T}{\Delta_i}\big)$; gap-independent: $O\big(\sqrt{dT\ln(dT)}\big)$ (same split argument as SE) |
+| **UCB key step (on $G$)** | if a suboptimal $i$ is played: $\mu_i+2b_i(t)\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^{\ast}}\ge\mu_{i^{\ast}}\Rightarrow\Delta_i\le2b_i(t)\Rightarrow n_i(t-1)\le\dfrac{2\ln(2dT^2)}{\Delta_i^2}$ |
+| **UCB regret** | gap-dependent: $R_T\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_i\Delta_i+1=O\big(\sum\frac{\ln T}{\Delta_i}\big)$; gap-independent: $O\big(\sqrt{dT\ln(dT)}\big)$ (same split argument as SE) |
 | **Big win** | **neither algorithm needs the gaps**, yet both get $\log T$ (gap-dependent) **and** $\sqrt T$ (gap-independent): order-optimal in $T$ (up to logs) |
 | **Principle** | **Optimism in the face of uncertainty** (UCB). Pessimism (LCB) fails: "rich get richer" |
 | **Next** | Thompson sampling (Bayesian, sampling-based) |
@@ -100,7 +100,7 @@ Suppose each empirical mean is within $b$ of its true mean (a "confidence interv
 
 **Example** (four arms, greedy arm in orange): green and yellow intervals reach below the orange arm's right end $\Rightarrow$ kept; blue's interval lies completely to the right $\Rightarrow$ eliminated.
 
-**The question this rule must answer.** The empirically best arm $\hat\imath$ need not be the true best arm $i^*$. If the rule could eliminate $i^*$, we would pay regret in **every** later round. §5.2 shows this cannot happen on the good event.
+**The question this rule must answer.** The empirically best arm $\hat\imath$ need not be the true best arm $i^{\ast}$. If the rule could eliminate $i^{\ast}$, we would pay regret in **every** later round. §5.2 shows this cannot happen on the good event.
 
 ---
 
@@ -109,36 +109,36 @@ Suppose each empirical mean is within $b$ of its true mean (a "confidence interv
 ### 5.1 The assumption (to be justified in §5.4)
 > **(A)** For every arm and every phase $t$: $\ \lvert\hat\mu_{j,t}-\mu_j\rvert\le b(t)$.
 
-On (A) we prove two facts. Let $i^*$ be the true best arm and $\hat\imath$ the empirically best arm. Always:
+On (A) we prove two facts. Let $i^{\ast}$ be the true best arm and $\hat\imath$ the empirically best arm. Always:
 $$
-\hat\mu_{\hat\imath}\le\hat\mu_{i^*}\quad(\hat\imath\text{ is empirically smallest}),\qquad\mu_{\hat\imath}\ge\mu_{i^*}\quad(i^*\text{ is truly smallest}).
+\hat\mu_{\hat\imath}\le\hat\mu_{i^{\ast}}\quad(\hat\imath\text{ is empirically smallest}),\qquad\mu_{\hat\imath}\ge\mu_{i^{\ast}}\quad(i^{\ast}\text{ is truly smallest}).
 $$
 
 ### 5.2 Fact 1: the best arm is never eliminated
 From (A): $\ \mu_{\hat\imath}\le\hat\mu_{\hat\imath}+b$, hence
 $$
-\hat\mu_{\hat\imath}\ \ge\ \mu_{\hat\imath}-b\ \ge\ \mu_{i^*}-b\ \ge\ \hat\mu_{i^*}-2b
+\hat\mu_{\hat\imath}\ \ge\ \mu_{\hat\imath}-b\ \ge\ \mu_{i^{\ast}}-b\ \ge\ \hat\mu_{i^{\ast}}-2b
 $$
-(first step: (A); second: $\mu_{\hat\imath}\ge\mu_{i^*}$; third: (A) again for $i^*$). Rearranging:
+(first step: (A); second: $\mu_{\hat\imath}\ge\mu_{i^{\ast}}$; third: (A) again for $i^{\ast}$). Rearranging:
 $$
-\hat\mu_{i^*}-\hat\mu_{\hat\imath}\ \le\ 2\,b(t).
+\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\ \le\ 2\,b(t).
 $$
-But the rule eliminates an arm $j$ only if $\hat\mu_j-\hat\mu_{\hat\imath}>2b(t)$ **strictly**. So $i^*$ is **never eliminated**.
+But the rule eliminates an arm $j$ only if $\hat\mu_j-\hat\mu_{\hat\imath}>2b(t)$ **strictly**. So $i^{\ast}$ is **never eliminated**.
 
-**Consequences.** The active set never becomes empty (it always contains $i^*$). If at some point only one arm remains, it **must be $i^*$**, and from then on the regret is **zero**. The empirical value of $i^*$ can still be worse than $\hat\imath$'s (allowed), but its *best case* stays better than the greedy arm's *worst case*.
+**Consequences.** The active set never becomes empty (it always contains $i^{\ast}$). If at some point only one arm remains, it **must be $i^{\ast}$**, and from then on the regret is **zero**. The empirical value of $i^{\ast}$ can still be worse than $\hat\imath$'s (allowed), but its *best case* stays better than the greedy arm's *worst case*.
 
 ### 5.3 Fact 2: suboptimal arms get eliminated
-Take a suboptimal arm $k$ (gap $\Delta_k=\mu_k-\mu_{i^*}>0$). On (A):
+Take a suboptimal arm $k$ (gap $\Delta_k=\mu_k-\mu_{i^{\ast}}>0$). On (A):
 $$
-\hat\mu_k-\hat\mu_{\hat\imath}\ \ge\ \hat\mu_k-\hat\mu_{i^*}\ \ge\ (\mu_k-b)-(\mu_{i^*}+b)=\Delta_k-2b(t)
+\hat\mu_k-\hat\mu_{\hat\imath}\ \ge\ \hat\mu_k-\hat\mu_{i^{\ast}}\ \ge\ (\mu_k-b)-(\mu_{i^{\ast}}+b)=\Delta_k-2b(t)
 $$
-(first step because $\hat\mu_{\hat\imath}\le\hat\mu_{i^*}$ — we subtract the smallest empirical mean; second by (A)). Arm $k$ is eliminated when $\hat\mu_k-\hat\mu_{\hat\imath}>2b(t)$, which is guaranteed as soon as
+(first step because $\hat\mu_{\hat\imath}\le\hat\mu_{i^{\ast}}$ — we subtract the smallest empirical mean; second by (A)). Arm $k$ is eliminated when $\hat\mu_k-\hat\mu_{\hat\imath}>2b(t)$, which is guaranteed as soon as
 $$
 \boxed{\ \Delta_k>4\,b(t)\ }\qquad(\text{then }\hat\mu_k-\hat\mu_{\hat\imath}>4b-2b=2b).
 $$
 Since $b(t)$ **shrinks as $t$ grows**, every suboptimal arm is eventually eliminated; how fast depends on $\Delta_k$ (the algorithm does **not know** $\Delta_k$).
 
-So under (A): the best arm stays; every other arm leaves after a number of phases depending on its gap; eventually only $i^*$ remains.
+So under (A): the best arm stays; every other arm leaves after a number of phases depending on its gap; eventually only $i^{\ast}$ remains.
 
 ### 5.4 Choosing $b(t)$: the good event and its probability
 Assumption (A) can fail because of randomness, so define the **good event**
@@ -182,9 +182,9 @@ $$
 ## 6. Regret of SE: gap-dependent and gap-independent
 
 ### 6.1 Gap-dependent
-On $G$: $R_T=\sum_{k\ne i^*}\Delta_k\,\mathbb E[N_k]\le\sum_{k\ne i^*}\Delta_k\cdot\frac{8\ln(2dT^2)}{\Delta_k^2}$ (one $\Delta_k$ cancels). Adding the bad-event cost:
+On $G$: $R_T=\sum_{k\ne i^{\ast}}\Delta_k\,\mathbb E[N_k]\le\sum_{k\ne i^{\ast}}\Delta_k\cdot\frac{8\ln(2dT^2)}{\Delta_k^2}$ (one $\Delta_k$ cancels). Adding the bad-event cost:
 $$
-\boxed{\ R_T(\text{SE})\ \le\ 8\ln(2dT^2)\sum_{k\ne i^*}\frac1{\Delta_k}+1=O\Big(\sum_{k\ne i^*}\frac{\ln(dT)}{\Delta_k}\Big)\ }
+\boxed{\ R_T(\text{SE})\ \le\ 8\ln(2dT^2)\sum_{k\ne i^{\ast}}\frac1{\Delta_k}+1=O\Big(\sum_{k\ne i^{\ast}}\frac{\ln(dT)}{\Delta_k}\Big)\ }
 $$
 ($\ln(2dT^2)=\ln(2d)+2\ln T$, so the dependence on $T$ is **logarithmic**.)
 
@@ -204,7 +204,7 @@ R_T\le T\varepsilon+\frac{8d\ln(2dT^2)}{\varepsilon}+1 .
 $$
 $\varepsilon$ is an **analysis device**, not an algorithm parameter, so choose the best one: $\ \frac{d}{d\varepsilon}\Rightarrow T=\frac{8d\ln(2dT^2)}{\varepsilon^2}$,
 $$
-\varepsilon^*=\sqrt{\frac{8d\ln(2dT^2)}{T}},\qquad
+\varepsilon^{\ast}=\sqrt{\frac{8d\ln(2dT^2)}{T}},\qquad
 \boxed{\ R_T(\text{SE})\le2\sqrt{8\,d\,T\,\ln(2dT^2)}+1=O\Big(\sqrt{d\,T\,\ln(dT)}\Big)\ }
 $$
 (both terms equal $\sqrt{8dT\ln(2dT^2)}$ at the optimum). This is the "optimise a trade-off" template from Hedge/RWM again.
@@ -227,12 +227,12 @@ $$
 ### 7.1 Why look beyond SE?
 SE is order-optimal and works well, but order-optimality hides **constants**, and two algorithms of the same order can differ a lot in practice. Also, SE's structure has a visible weakness:
 * In phase $t$ **all surviving arms have been pulled the same number of times**, so all have the same confidence radius.
-* Every survivor "could still contain $\mu_{i^*}$ in its interval", so SE treats all survivors as equally likely winners and pulls each once, **even though their empirical means differ**.
+* Every survivor "could still contain $\mu_{i^{\ast}}$ in its interval", so SE treats all survivors as equally likely winners and pulls each once, **even though their empirical means differ**.
 * Better question: if I had a budget of **just one pull** this round, **which arm would I pull, and why?**
 
 ### 7.2 The algorithm (reward setting, best arm = largest mean)
 $$
-\mu_{i^*}=\max_i\mu_i,\qquad\Delta_i=\mu_{i^*}-\mu_i,\qquad R_T=\sum_{i\ne i^*}\Delta_i\,\mathbb E[N_i(T)].
+\mu_{i^{\ast}}=\max_i\mu_i,\qquad\Delta_i=\mu_{i^{\ast}}-\mu_i,\qquad R_T=\sum_{i\ne i^{\ast}}\Delta_i\,\mathbb E[N_i(T)].
 $$
 
 **Initialisation** ($t=1,\dots,d$): pull each arm once.
@@ -270,17 +270,17 @@ $$
 ### 8.2 Key step: a suboptimal arm played $\Rightarrow$ small gap relative to its radius
 Fix a round $t>d$ in which UCB plays a **suboptimal** arm $i$. By the algorithm's rule
 $$
-\mathrm{UCB}_i(t)\ \ge\ \mathrm{UCB}_{i^*}(t).\tag{A}
+\mathrm{UCB}_i(t)\ \ge\ \mathrm{UCB}_{i^{\ast}}(t).\tag{A}
 $$
 On the good event, two facts (reward setting):
 
-1. **UCB of the best arm is optimistic:** $\ \mathrm{UCB}_{i^*}(t)=\hat\mu_{i^*}+b_{i^*}\ge\mu_{i^*}$ (since $\mu_{i^*}\le\hat\mu_{i^*}+b_{i^*}$).
+1. **UCB of the best arm is optimistic:** $\ \mathrm{UCB}_{i^{\ast}}(t)=\hat\mu_{i^{\ast}}+b_{i^{\ast}}\ge\mu_{i^{\ast}}$ (since $\mu_{i^{\ast}}\le\hat\mu_{i^{\ast}}+b_{i^{\ast}}$).
 2. **UCB of arm $i$ is not too optimistic:** $\ \mathrm{UCB}_i(t)=\hat\mu_i+b_i\le(\mu_i+b_i)+b_i=\mu_i+2b_i(t)$ (since $\hat\mu_i\le\mu_i+b_i$).
 
 Chain them with (A):
 $$
-\mu_i+2b_i(t)\ \ge\ \mathrm{UCB}_i(t)\ \ge\ \mathrm{UCB}_{i^*}(t)\ \ge\ \mu_{i^*}
-\ \Longrightarrow\ \boxed{\ \Delta_i=\mu_{i^*}-\mu_i\ \le\ 2\,b_i(t)\ }
+\mu_i+2b_i(t)\ \ge\ \mathrm{UCB}_i(t)\ \ge\ \mathrm{UCB}_{i^{\ast}}(t)\ \ge\ \mu_{i^{\ast}}
+\ \Longrightarrow\ \boxed{\ \Delta_i=\mu_{i^{\ast}}-\mu_i\ \le\ 2\,b_i(t)\ }
 $$
 (the first and last inequalities come from the good event, the middle from the algorithm).
 
@@ -296,15 +296,15 @@ $$
 (Compare SE: $\frac{8\ln(2dT^2)}{\Delta_i^2}$ — four times larger bound. The algorithm doesn't know $\Delta_i$ yet its play depends on it.)
 
 ### 8.4 Regret
-**Gap-dependent.** On $G$: $\ \sum_{i\ne i^*}\Delta_i\big(1+\tfrac{2\ln(2dT^2)}{\Delta_i^2}\big)$; adding the bad-event $+1$:
+**Gap-dependent.** On $G$: $\ \sum_{i\ne i^{\ast}}\Delta_i\big(1+\tfrac{2\ln(2dT^2)}{\Delta_i^2}\big)$; adding the bad-event $+1$:
 $$
-\boxed{\ R_T(\text{UCB})\le2\ln(2dT^2)\sum_{i\ne i^*}\frac1{\Delta_i}+\sum_{i\ne i^*}\Delta_i+1=O\Big(\sum_{i\ne i^*}\frac{\ln(dT)}{\Delta_i}\Big)\ }
+\boxed{\ R_T(\text{UCB})\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_{i\ne i^{\ast}}\Delta_i+1=O\Big(\sum_{i\ne i^{\ast}}\frac{\ln(dT)}{\Delta_i}\Big)\ }
 $$
 ($t^2$ inside the log only contributes a factor 2; the dependence on $T$ is logarithmic.)
 
 **Gap-independent.** The same threshold argument as SE: small gaps ($\le\varepsilon$) contribute $\le T\varepsilon$; large gaps contribute $\le\sum_{\Delta_i>\varepsilon}(\Delta_i+\frac{2\ln(2dT^2)}{\Delta_i})\le d+\frac{2d\ln(2dT^2)}{\varepsilon}$. Optimising $\varepsilon$:
 $$
-\varepsilon^*=\sqrt{\frac{2d\ln(2dT^2)}{T}},\qquad R_T(\text{UCB})\le2\sqrt{2\,d\,T\ln(2dT^2)}+d+1=O\Big(\sqrt{dT\ln(dT)}\Big).
+\varepsilon^{\ast}=\sqrt{\frac{2d\ln(2dT^2)}{T}},\qquad R_T(\text{UCB})\le2\sqrt{2\,d\,T\ln(2dT^2)}+d+1=O\Big(\sqrt{dT\ln(dT)}\Big).
 $$
 *(The lecture says the analysis is identical to SE's and states the order $O(\sqrt{dT\ln T})$; the explicit constants here are my computation, **beyond the lecture**.)*
 
@@ -377,23 +377,23 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 | 6 | Bad event | $\Pr[G^c]\le\sum_i\sum_t2e^{-2tb^2}=\frac1T$ | union bound |
 | 7 | Bad-event cost | $R_T\le R_T\mid G+T\Pr[G^c]\le R_T\mid G+1$ | per-round regret $\le1$ |
 | 8 | SE elimination rule | eliminate $j$ iff $\hat\mu_{\hat\imath}+b<\hat\mu_j-b\iff\hat\mu_j-\hat\mu_{\hat\imath}>2b$ | losses; $\hat\imath=\arg\min\hat\mu$ |
-| 9 | Best arm is safe | $\hat\mu_{i^*}-\hat\mu_{\hat\imath}\le2b(t)$ on $G$ | $\Rightarrow$ never eliminated |
+| 9 | Best arm is safe | $\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\le2b(t)$ on $G$ | $\Rightarrow$ never eliminated |
 | 10 | Elimination of a suboptimal arm | $\hat\mu_k-\hat\mu_{\hat\imath}\ge\Delta_k-2b$; eliminated once $\Delta_k>4b(t)$ | |
 | 11 | SE pull bound | $\Delta_k>4b(t)\iff t>\frac{8\ln(2dT^2)}{\Delta_k^2}$; $\ N_k\lesssim\frac{8\ln(2dT^2)}{\Delta_k^2}$ | $+1$ rounding |
-| 12 | SE gap-dependent regret | $R_T\le8\ln(2dT^2)\sum_{k\ne i^*}\frac1{\Delta_k}+1$ | $O(\sum\frac{\ln T}{\Delta_k})$ |
+| 12 | SE gap-dependent regret | $R_T\le8\ln(2dT^2)\sum_{k\ne i^{\ast}}\frac1{\Delta_k}+1$ | $O(\sum\frac{\ln T}{\Delta_k})$ |
 | 13 | Gap-independent split | $R_T\le T\varepsilon+\sum_{\Delta_k>\varepsilon}\frac{C\ln(2dT^2)}{\Delta_k}+1\le T\varepsilon+\frac{C\,d\ln(2dT^2)}{\varepsilon}+1$ | $C=8$ (SE), $C=2$ (UCB) |
-| 14 | Optimal threshold | $\varepsilon^*=\sqrt{\frac{C\,d\ln(2dT^2)}{T}}$; value $2\sqrt{C\,dT\ln(2dT^2)}$ | $\frac A\varepsilon+\varepsilon C'$ template |
+| 14 | Optimal threshold | $\varepsilon^{\ast}=\sqrt{\frac{C\,d\ln(2dT^2)}{T}}$; value $2\sqrt{C\,dT\ln(2dT^2)}$ | $\frac A\varepsilon+\varepsilon C'$ template |
 | 15 | SE gap-independent regret | $2\sqrt{8dT\ln(2dT^2)}+1=O(\sqrt{dT\ln dT})$ | |
 | 16 | UCB index (rewards) | $I_t=\arg\max_i[\hat\mu_i(t-1)+b_i(t)]$ | first $d$ rounds: one pull each |
-| 17 | UCB chain on $G$ | $\mu_i+2b_i\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^*}\ge\mu_{i^*}$ | |
+| 17 | UCB chain on $G$ | $\mu_i+2b_i\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^{\ast}}\ge\mu_{i^{\ast}}$ | |
 | 18 | Key inequality | $\Delta_i\le2b_i(t)$ | when a suboptimal $i$ is played |
 | 19 | UCB pull bound | $n_i(t-1)\le\frac{2\ln(2dT^2)}{\Delta_i^2}$; $\ N_i(T)\le1+\frac{2\ln(2dT^2)}{\Delta_i^2}$ | |
-| 20 | UCB gap-dependent regret | $R_T\le2\ln(2dT^2)\sum_{i\ne i^*}\frac1{\Delta_i}+\sum_{i\ne i^*}\Delta_i+1$ | *(constants: mine)* |
+| 20 | UCB gap-dependent regret | $R_T\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_{i\ne i^{\ast}}\Delta_i+1$ | *(constants: mine)* |
 | 21 | UCB gap-independent regret | $\le2\sqrt{2dT\ln(2dT^2)}+d+1=O(\sqrt{dT\ln dT})$ | *(constants: mine)* |
-| 22 | Reward gap | $\Delta_i=\mu_{i^*}-\mu_i$ (rewards) / $\mu_i-\mu_{i^*}$ (losses) | |
+| 22 | Reward gap | $\Delta_i=\mu_{i^{\ast}}-\mu_i$ (rewards) / $\mu_i-\mu_{i^{\ast}}$ (losses) | |
 | 23 | Loss version of UCB | $I_t=\arg\min_i[\hat\mu_i^{\text{loss}}-b_i(t)]$ | optimism for losses |
 | 24 | Pessimism (LCB, reward setting) | $\arg\max_i[\hat\mu_i-b_i]$ — **fails** (rich get richer) | thought experiment |
-| 25 | Regret decomposition | $R_T=\sum_{i\ne i^*}\Delta_i\mathbb E[N_i(T)]$ | all stochastic results |
+| 25 | Regret decomposition | $R_T=\sum_{i\ne i^{\ast}}\Delta_i\mathbb E[N_i(T)]$ | all stochastic results |
 
 **Numeric anchors** ($d=5$, $T=20{,}000$): $\ln(2dT^2)=\ln(4\times10^9)\approx22.11$. For a gap $\Delta=0.15$: SE pulls $\le8\cdot22.11/0.0225\approx7862$, UCB pulls $\le1+2\cdot22.11/0.0225\approx1966$. Gap-independent ($d=10$, $T=10^5$): SE $2\sqrt{8dT\ln(2dT^2)}\approx28{,}856$, UCB $\approx14{,}428$.
 
@@ -407,18 +407,18 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 * Gap-dependent vs gap-independent regret; why the **algorithm** needs no gaps while the **bound** uses them.
 
 ### 13.2 Derivations likely to be asked
-1. **Best arm is never eliminated** (SE): the three-step inequality chain ending with $\hat\mu_{i^*}-\hat\mu_{\hat\imath}\le2b$.
+1. **Best arm is never eliminated** (SE): the three-step inequality chain ending with $\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\le2b$.
 2. **Suboptimal arm eliminated when $\Delta_k>4b(t)$** (subtract confidence bounds).
 3. **Choosing $b(t)$:** good event, De Morgan, union bound over $dT$ events, Hoeffding, solve for $b$ so that $\Pr[G^c]\le1/T$.
 4. **Pull bound** $\frac{8\ln(2dT^2)}{\Delta^2}$ (SE) and $1+\frac{2\ln(2dT^2)}{\Delta^2}$ (UCB), then the **regret** (gap-dependent).
 5. **Gap-independent regret:** threshold $\varepsilon$ split, optimise $\varepsilon$, final $O(\sqrt{dT\ln dT})$.
-6. **UCB chain** $\mu_i+2b_i\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^*}\ge\mu_{i^*}$.
+6. **UCB chain** $\mu_i+2b_i\ge\mathrm{UCB}_i\ge\mathrm{UCB}_{i^{\ast}}\ge\mu_{i^{\ast}}$.
 7. **Why optimism and not pessimism** (rich-get-richer).
 
 ### 13.3 Common traps
 * **Loss vs reward:** SE lecture is in **losses** ($\arg\min$, eliminate if $\hat\mu_{\hat\imath}+b<\hat\mu_j-b$); UCB lecture is in **rewards** ($\arg\max$, add the bonus). Don't mix signs. For losses UCB becomes $\arg\min(\hat\mu-b)$.
 * **SE rule direction:** compare the **worst case of the greedy arm** ($+b$) with the **best case of the challenger** ($-b$) — in the loss setting.
-* **Strict inequality** in the elimination rule is what protects $i^*$ (we show $\hat\mu_{i^*}-\hat\mu_{\hat\imath}\le2b$, not $<$).
+* **Strict inequality** in the elimination rule is what protects $i^{\ast}$ (we show $\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\le2b$, not $<$).
 * **Factor 4 vs factor 2:** SE eliminates when $\Delta>4b$; UCB's key inequality is $\Delta\le2b$. Hence $8\ln$ vs $2\ln$ in the pull bounds.
 * **Hoeffding factor 2** (two-sided) is what makes $b=\sqrt{\ln(2dT^2)/(2t)}$ contain "$2d$".
 * **$T$ vs $t$:** capital $T$ (horizon) is inside the logarithm (it comes from the union bound over $T$ times and the target $1/T$); small $t$ (pulls) is in the denominator.
@@ -449,8 +449,8 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 **Q3.** State the elimination rule (losses) and explain it in words.
 **A.** Eliminate $j$ if $\hat\mu_{\hat\imath}+b<\hat\mu_j-b$: the worst case of the empirically best arm is better than the best case of $j$.
 
-**Q4.** Show that $i^*$ is never eliminated on the good event.
-**A.** $\hat\mu_{\hat\imath}\ge\mu_{\hat\imath}-b\ge\mu_{i^*}-b\ge\hat\mu_{i^*}-2b$, so $\hat\mu_{i^*}-\hat\mu_{\hat\imath}\le2b$, never exceeding the threshold $2b$ required for elimination.
+**Q4.** Show that $i^{\ast}$ is never eliminated on the good event.
+**A.** $\hat\mu_{\hat\imath}\ge\mu_{\hat\imath}-b\ge\mu_{i^{\ast}}-b\ge\hat\mu_{i^{\ast}}-2b$, so $\hat\mu_{i^{\ast}}-\hat\mu_{\hat\imath}\le2b$, never exceeding the threshold $2b$ required for elimination.
 
 **Q5.** When is a suboptimal arm $k$ guaranteed to be eliminated?
 **A.** When $\Delta_k>4b(t)$, because then $\hat\mu_k-\hat\mu_{\hat\imath}\ge\Delta_k-2b>2b$.
@@ -465,10 +465,10 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 **A.** About $\frac{8\ln(2dT^2)}{\Delta_k^2}$ (from $\Delta_k>4b(t)$).
 
 **Q9.** SE's gap-dependent regret?
-**A.** $8\ln(2dT^2)\sum_{k\ne i^*}\frac1{\Delta_k}+1=O(\sum\frac{\ln T}{\Delta_k})$.
+**A.** $8\ln(2dT^2)\sum_{k\ne i^{\ast}}\frac1{\Delta_k}+1=O(\sum\frac{\ln T}{\Delta_k})$.
 
 **Q10.** Derive the gap-independent bound.
-**A.** Split at $\varepsilon$: small gaps $\le T\varepsilon$, large gaps $\le\frac{8d\ln(2dT^2)}\varepsilon$; $\varepsilon^*=\sqrt{8d\ln(2dT^2)/T}$; $R_T\le2\sqrt{8dT\ln(2dT^2)}+1$.
+**A.** Split at $\varepsilon$: small gaps $\le T\varepsilon$, large gaps $\le\frac{8d\ln(2dT^2)}\varepsilon$; $\varepsilon^{\ast}=\sqrt{8d\ln(2dT^2)/T}$; $R_T\le2\sqrt{8dT\ln(2dT^2)}+1$.
 
 **Q11.** Why is SE better than ETC even though both use confidence-type arguments?
 **A.** It needs no gap knowledge and attains $\log T$ (gap-dependent) and $\sqrt T$ (gap-independent) simultaneously; ETC needs the gap and has $T^{2/3}$.
@@ -480,13 +480,13 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 **A.** Each arm's mean is assumed to be its upper confidence bound; arms with few pulls have wide intervals and get the benefit of the doubt.
 
 **Q14.** Prove $\Delta_i\le2b_i(t)$ when a suboptimal arm is played.
-**A.** On $G$: $\mu_i+2b_i\ge\hat\mu_i+b_i=\mathrm{UCB}_i\ge\mathrm{UCB}_{i^*}\ge\mu_{i^*}$.
+**A.** On $G$: $\mu_i+2b_i\ge\hat\mu_i+b_i=\mathrm{UCB}_i\ge\mathrm{UCB}_{i^{\ast}}\ge\mu_{i^{\ast}}$.
 
 **Q15.** What does that imply for the number of pulls?
 **A.** $n_i(t-1)\le\frac{2\ln(2dT^2)}{\Delta_i^2}$, so $N_i(T)\le1+\frac{2\ln(2dT^2)}{\Delta_i^2}$.
 
 **Q16.** UCB's regret?
-**A.** $O(\sum_{i\ne i^*}\frac{\ln T}{\Delta_i})$ gap-dependent; $O(\sqrt{dT\ln T})$ gap-independent (same order as SE).
+**A.** $O(\sum_{i\ne i^{\ast}}\frac{\ln T}{\Delta_i})$ gap-dependent; $O(\sqrt{dT\ln T})$ gap-independent (same order as SE).
 
 **Q17.** Why not choose the arm with the highest *lower* confidence bound?
 **A.** Well-explored arms have narrower intervals, hence higher LCBs, so they are favoured and explored even more; under-explored arms are never resolved ("rich get richer"). It behaves like greedy.
@@ -519,7 +519,7 @@ The next lecture introduces **Thompson sampling**: chronologically the oldest ba
 
 ## 16. Runnable verification code
 
-Checks numerically: the union bound $\Pr[G^c]=1/T$ for $b(t)=\sqrt{\ln(2dT^2)/(2t)}$; the deterministic logic of SE on the good event (best arm never eliminated; arms with gap $>4b$ always eliminated) over $10^5$ random trials; simulations of SE (loss setting) and UCB (reward setting) against the pull-count and regret bounds, with UCB's regret below SE's; the failure of the pessimistic LCB rule; the equivalence of UCB on rewards and "$\arg\min(\hat\mu-b)$" on losses; and the optimal threshold $\varepsilon^*$ and value $2\sqrt{C\,dT\ln(2dT^2)}$ for $C=8$ (SE) and $C=2$ (UCB). Requires `numpy` and `scipy`. Save as `verify_w11.py` and run `python verify_w11.py`.
+Checks numerically: the union bound $\Pr[G^c]=1/T$ for $b(t)=\sqrt{\ln(2dT^2)/(2t)}$; the deterministic logic of SE on the good event (best arm never eliminated; arms with gap $>4b$ always eliminated) over $10^5$ random trials; simulations of SE (loss setting) and UCB (reward setting) against the pull-count and regret bounds, with UCB's regret below SE's; the failure of the pessimistic LCB rule; the equivalence of UCB on rewards and "$\arg\min(\hat\mu-b)$" on losses; and the optimal threshold $\varepsilon^{\ast}$ and value $2\sqrt{C\,dT\ln(2dT^2)}$ for $C=8$ (SE) and $C=2$ (UCB). Requires `numpy` and `scipy`. Save as `verify_w11.py` and run `python verify_w11.py`.
 
 ```python
 """Runnable sanity checks for SDM Week 11: Successive Elimination (SE) and UCB for stochastic bandits."""
