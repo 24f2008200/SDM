@@ -10,35 +10,35 @@ Suppose we want to predict house prices.
 
 We have three input features:
 
-- \$x_1\$: area
-- \$x_2\$: number of bedrooms
-- \$x_3\$: age of the house
+- $x_1$: area
+- $x_2$: number of bedrooms
+- $x_3$: age of the house
 
 We construct a feature vector:
 
-\$$ \phi(x)= \begin{bmatrix} x_1\\\x_2\\\x_3 \end{bmatrix} \$$
+$$ \phi(x)= \begin{bmatrix} x_1\\\x_2\\\x_3 \end{bmatrix} $$
 
 Our prediction is:
 
-\$$ y=\phi(x)^T w \$$
+$$ y=\phi(x)^T w $$
 
 where
 
-\$$ w= \begin{bmatrix} w_1\\\w_2\\\w_3 \end{bmatrix} \$$
+$$ w= \begin{bmatrix} w_1\\\w_2\\\w_3 \end{bmatrix} $$
 
 Suppose we use squared error:
 
-\$$ L(w)=\sum\_{i=1}^{N} (y_i-\phi(x_i)^Tw)^2 \$$
+$$ L(w)=\sum\_{i=1}^{N} (y_i-\phi(x_i)^Tw)^2 $$
 
-Here, the features are fixed. Only \$w\$ is unknown.
+Here, the features are fixed. Only $w$ is unknown.
 
 This is ordinary linear regression.
 
-The loss function is quadratic in \$w\$, and its Hessian is:
+The loss function is quadratic in $w$, and its Hessian is:
 
-\$$ \nabla^2 L(w)=2\Phi^T\Phi \$$
+$$ \nabla^2 L(w)=2\Phi^T\Phi $$
 
-Since \$\Phi^T\Phi\$ is positive semidefinite, the loss is convex.
+Since $\Phi^T\Phi$ is positive semidefinite, the loss is convex.
 
 **Important:** There may be multiple solutions if the matrix is rank deficient, but every local minimum is also a global minimum.
 
@@ -59,14 +59,14 @@ We want the machine to discover them from the data.
 
 This is where the deep learning formulation comes in:
 
-\$$ \boxed{y=f(x;\theta,w)=\phi(x;\theta)^T w} \$$
+$$ \boxed{y=f(x;\theta,w)=\phi(x;\theta)^T w} $$
 
 There are now two sets of parameters.
 
 | Parameter    | Responsibility                                             |
 | ------------ | ---------------------------------------------------------- |
-| \$\theta\$ | Learns the feature representation \$\phi(x;\theta)\$     |
-| \$w\$      | Learns how to combine those features to predict the output |
+| $\theta$ | Learns the feature representation $\phi(x;\theta)$     |
+| $w$      | Learns how to combine those features to predict the output |
 
 Think of it as two learning problems:
 
@@ -81,27 +81,27 @@ Let's consider a ridiculously simple example.
 
 Suppose our feature extractor is:
 
-\$$ \phi(x;\theta)=\theta x \$$
+$$ \phi(x;\theta)=\theta x $$
 
 Our prediction becomes:
 
-\$$ \hat y=w\theta x \$$
+$$ \hat y=w\theta x $$
 
-For simplicity, let \$x=1\$ and the correct answer be \$y=1\$.
+For simplicity, let $x=1$ and the correct answer be $y=1$.
 
 Then:
 
-\$$ \hat y=w\theta \$$
+$$ \hat y=w\theta $$
 
 Our squared error is:
 
-\$$ \boxed{L(w,\theta)=(1-w\theta)^2} \$$
+$$ \boxed{L(w,\theta)=(1-w\theta)^2} $$
 
 Now notice what happened.
 
-Earlier, our loss was quadratic in \$w\$.
+Earlier, our loss was quadratic in $w$.
 
-But now the prediction contains the product \$w\theta\$.
+But now the prediction contains the product $w\theta$.
 
 The loss is no longer a quadratic function of the parameters jointly.
 
@@ -109,53 +109,53 @@ Let's actually examine its Hessian.
 
 First derivatives:
 
-\$$ \frac{\partial L}{\partial w} =-2\theta(1-w\theta) \$$
+$$ \frac{\partial L}{\partial w} =-2\theta(1-w\theta) $$
 
-\$$ \frac{\partial L}{\partial\theta} =-2w(1-w\theta) \$$
+$$ \frac{\partial L}{\partial\theta} =-2w(1-w\theta) $$
 
 Second derivatives:
 
-\$$ \frac{\partial^2 L}{\partial w^2}=2\theta^2 \$$
+$$ \frac{\partial^2 L}{\partial w^2}=2\theta^2 $$
 
-\$$ \frac{\partial^2 L}{\partial\theta^2}=2w^2 \$$
+$$ \frac{\partial^2 L}{\partial\theta^2}=2w^2 $$
 
-\$$ \frac{\partial^2 L}{\partial w\partial\theta} =-2+4w\theta \$$
+$$ \frac{\partial^2 L}{\partial w\partial\theta} =-2+4w\theta $$
 
 Therefore:
 
-\$$ H= \begin{bmatrix} 2\theta^2 & -2+4w\theta\\\ -2+4w\theta & 2w^2 \end{bmatrix} \$$
+$$ H= \begin{bmatrix} 2\theta^2 & -2+4w\theta\\\ -2+4w\theta & 2w^2 \end{bmatrix} $$
 
-Now evaluate the Hessian at \$w=0,\theta=0\$:
+Now evaluate the Hessian at $w=0,\theta=0$:
 
-\$$ H= \begin{bmatrix} 0&-2\\\ -2&0 \end{bmatrix} \$$
+$$ H= \begin{bmatrix} 0&-2\\\ -2&0 \end{bmatrix} $$
 
 Its eigenvalues are:
 
-\$$ \lambda_1=2,\qquad \lambda_2=-2 \$$
+$$ \lambda_1=2,\qquad \lambda_2=-2 $$
 
 One eigenvalue is positive and the other negative.
 
 Not positive semidefinite
 
-Therefore, the loss is not jointly convex in \$w\$ and \$\theta\$.
+Therefore, the loss is not jointly convex in $w$ and $\theta$.
 
 We have found the precise mathematical reason!
 
 ## **4. But here is a subtle observation**
 
-Suppose we fix \$\theta\$.
+Suppose we fix $\theta$.
 
 Then:
 
-\$$ L(w)=(1-\theta w)^2 \$$
+$$ L(w)=(1-\theta w)^2 $$
 
-This is convex in \$w\$.
+This is convex in $w$.
 
-Similarly, if we fix \$w\$:
+Similarly, if we fix $w$:
 
-\$$ L(\theta)=(1-w\theta)^2 \$$
+$$ L(\theta)=(1-w\theta)^2 $$
 
-This is convex in \$\theta\$.
+This is convex in $\theta$.
 
 Yet when we optimize both together, the problem is non-convex.
 
@@ -178,21 +178,21 @@ Consider a simple neural network:
 
 The hidden layer calculates:
 
-\$$ h_1=\sigma(W_1x+b_1) \$$
+$$ h_1=\sigma(W_1x+b_1) $$
 
 The next layer calculates:
 
-\$$ h_2=\sigma(W_2h_1+b_2) \$$
+$$ h_2=\sigma(W_2h_1+b_2) $$
 
 Finally:
 
-\$$ \hat y=W_3h_2+b_3 \$$
+$$ \hat y=W_3h_2+b_3 $$
 
 Here:
 
-- \$W_1,b_1\$ learn the first representation.
-- \$W_2,b_2\$ learn a more abstract representation.
-- \$W_3,b_3\$ produce the final prediction.
+- $W_1,b_1$ learn the first representation.
+- $W_2,b_2$ learn a more abstract representation.
+- $W_3,b_3$ produce the final prediction.
 
 All these parameters are learned together through backpropagation.
 
@@ -247,7 +247,7 @@ Real-world data may occupy a much smaller, structured region within a very high-
 
 A deep network learns transformations of the input:
 
-\$$ x \longrightarrow \phi(x;\theta) \longrightarrow \hat y \$$
+$$ x \longrightarrow \phi(x;\theta) \longrightarrow \hat y $$
 
 It attempts to construct a representation in which the task becomes easier.
 
