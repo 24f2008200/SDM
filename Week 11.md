@@ -9,14 +9,15 @@
 
 ---
 
-$\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$
-
-$\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$
+if a suboptimal $i$ is played:
 
 $$
 \begin{aligned}
-\mu_i+2b_i(t) &\ge \mathrm{UCB}_{i}\\
-\mu_i+2b_i(t) &\ge \mathrm{UCB}_{i}
+\mu_i + 2b_i(t) &\ge \mathrm{UCB}_i\\
+\mathrm{UCB}_i &\ge \mathrm{UCB}_{i^{\ast}}\\
+\mathrm{UCB}_{i^{\ast}} &\ge \mu_{i^{\ast}}\\
+\Rightarrow \Delta_i &\le 2b_i(t)\\
+\Rightarrow n_i(t-1) &\le \frac{2\ln(2dT^2)}{\Delta_i^2}
 \end{aligned}
 $$
 ## Table of Contents
