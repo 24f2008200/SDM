@@ -8,7 +8,7 @@
 > **Loss vs reward convention (important).** Lecture 1 (Successive Elimination) is presented with **losses** (best arm = smallest mean); Lecture 2 (UCB) with **rewards** (best arm = largest mean, $\Delta_i=\mu_{i^{\ast}}-\mu_i$). The notes keep each lecture's convention and show how to convert (§9.3). Items not in the lecture are marked **(beyond the lecture)**.
 
 ---
-$\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$ $\ge$ $\mathrm{UCB}__{i}$
+$\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$ $\ge$ $\mathrm{UCB}_{i}$
 ## Table of Contents
 1. [One-page summary](#1-one-page-summary)
 2. [Why a new algorithm: exploration must not be blind](#2-why-a-new-algorithm-exploration-must-not-be-blind)
