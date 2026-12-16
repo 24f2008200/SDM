@@ -64,7 +64,9 @@ $$
 \Rightarrow \Delta_i &\le 2b_i(t)\\
 \Rightarrow n_i(t-1) &\le \frac{2\ln(2dT^2)}{\Delta_i^2}
 \end{aligned}
-$$ |
+$$ 
+
+|
 | **UCB regret** | gap-dependent: $R_T\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_i\Delta_i+1=O\big(\sum\frac{\ln T}{\Delta_i}\big)$; gap-independent: $O\big(\sqrt{dT\ln(dT)}\big)$ (same split argument as SE) |
 | **Big win** | **neither algorithm needs the gaps**, yet both get $\log T$ (gap-dependent) **and** $\sqrt T$ (gap-independent): order-optimal in $T$ (up to logs) |
 | **Principle** | **Optimism in the face of uncertainty** (UCB). Pessimism (LCB) fails: "rich get richer" |
