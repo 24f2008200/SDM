@@ -9,7 +9,8 @@
 
 ---
 
-line 2 $\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$ $\ge$ $\mathrm{UCB}{i}$
+line 2 $\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$ line 2  $UCB{i}$
+line 2 $\mu_i+2b_i(t) \ge \mathrm{UCB}_{i}$ line 2  $UCB{i}$
 ## Table of Contents
 1. [One-page summary](#1-one-page-summary)
 2. [Why a new algorithm: exploration must not be blind](#2-why-a-new-algorithm-exploration-must-not-be-blind)
