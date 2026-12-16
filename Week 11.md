@@ -54,19 +54,14 @@ $$
 | **SE pulls** | $\Delta_k>4b(t)\iff t>\dfrac{8\ln(2dT^2)}{\Delta_k^2}$, so arm $k$ is pulled $\lesssim\dfrac{8\ln(2dT^2)}{\Delta_k^2}$ times |
 | **SE regret** | gap-dependent: $R_T\le8\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+1=O\big(\sum_i\frac{\ln T}{\Delta_i}\big)$; gap-independent: $R_T\le2\sqrt{8dT\ln(2dT^2)}+1=O\big(\sqrt{dT\ln(dT)}\big)$ |
 | **UCB algorithm** | Pull each arm once; then at every round play $\ \arg\max_i\big[\hat\mu_i+b_i(t)\big]$ (reward setting): **no explicit elimination, no phases** |
-| **UCB key step (on $G$)** |if a suboptimal $i$ is played:
-
-$$
+| **UCB key step (on $G$)** |if a suboptimal $i$ is played:$
 \begin{aligned}
 \mu_i + 2b_i(t) &\ge \mathrm{UCB}_i\\
 \mathrm{UCB}_i &\ge \mathrm{UCB}_{i^{\ast}}\\
 \mathrm{UCB}_{i^{\ast}} &\ge \mu_{i^{\ast}}\\
 \Rightarrow \Delta_i &\le 2b_i(t)\\
 \Rightarrow n_i(t-1) &\le \frac{2\ln(2dT^2)}{\Delta_i^2}
-\end{aligned}
-$$ 
-
-|
+\end{aligned}$|
 | **UCB regret** | gap-dependent: $R_T\le2\ln(2dT^2)\sum_{i\ne i^{\ast}}\frac1{\Delta_i}+\sum_i\Delta_i+1=O\big(\sum\frac{\ln T}{\Delta_i}\big)$; gap-independent: $O\big(\sqrt{dT\ln(dT)}\big)$ (same split argument as SE) |
 | **Big win** | **neither algorithm needs the gaps**, yet both get $\log T$ (gap-dependent) **and** $\sqrt T$ (gap-independent): order-optimal in $T$ (up to logs) |
 | **Principle** | **Optimism in the face of uncertainty** (UCB). Pessimism (LCB) fails: "rich get richer" |
