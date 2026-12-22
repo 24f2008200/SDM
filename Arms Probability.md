@@ -1,4 +1,3 @@
-````markdown
 ✅ **0.67** (exact value: $`\frac{2}{3}`$)
 
 To find the probability that Arm 1 is selected, we need to calculate $`P(\tilde{\theta}_1 > \tilde{\theta}_2)`$, where $`\tilde{\theta}_1`$ and $`\tilde{\theta}_2`$ are independent random variables.
@@ -44,6 +43,3 @@ P(\tilde{\theta}_1 > \tilde{\theta}_2) = \int_0^1 \int_0^x 2x \, dy \, dx
    ```
 
 > **Note:** Alternatively, $`\text{Beta}(2, 1)`$ is the distribution of the maximum of two i.i.d. $`\text{Uniform}(0, 1)`$ variables, and $`\text{Beta}(1, 1)`$ is a single $`\text{Uniform}(0, 1)`$ variable. So this is equivalent to asking for the probability that the largest of 3 i.i.d. continuous uniform draws belongs to the group of 2, which is directly $`\frac{2}{3}`$.
-````
-
-Paste this straight into a `.md` file, issue or PR. I left out the closing follow-up question from the original.
