@@ -1,18 +1,18 @@
 The Maximum A Posteriori (MAP) estimate of θ is the value that maximizes the posterior probability (or density) of θ given observed data D (or x), combining the data likelihood with a prior distribution: [1] (https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation), [2] (https://web.stanford.edu/class/archive/cs/cs109/cs109.1218/files/student_drive/7.5.pdf), [3] (https://www.cs.cmu.edu/~aarti/Class/10315_Spring22/lecs/MAP.pdf)
-$\^{\theta }_{\text{MAP}}=\arg \max _{\theta }\,p(\theta \mid D)=\arg \max _{\theta }\,\bigl[p(D\mid \theta )\,p(\theta )\bigr]$
+$\hat{\theta }_{\text{MAP}}=\arg \max _{\theta }\,p(\theta \mid D)=\arg \max _{\theta }\,\bigl[p(D\mid \theta )\,p(\theta )\bigr]$
 In log form (often easier to differentiate or optimize): [1] (https://medium.com/@anupamapb/ml-estimation-and-map-estimation-in-statistical-pattern-recognition-c015e24933c2), [2] (https://www.youtube.com/watch?v=vjYsR4hYoEU&t=199)
-$\^{\theta }_{\text{MAP}}=\arg \max _{\theta }\,\bigl[\log p(D\mid \theta )+\log p(\theta )\bigr]$
+$\hat{\theta }_{\text{MAP}}=\arg \max _{\theta }\,\bigl[\log p(D\mid \theta )+\log p(\theta )\bigr]$
 
 Common Closed-Form Cases
 
 • Bernoulli / Binomial with Beta prior ($\theta \in [0,1]$, k successes in n trials, θ ~ Beta(α, β)):
-$\^{\theta }_{\text{MAP}}=\frac{k+\alpha -1}{n+\alpha +\beta -2}$
+$\hat{\theta }_{\text{MAP}}=\frac{k+\alpha -1}{n+\alpha +\beta -2}$
 (for α, β > 1; reduces to the MLE $\frac{k}{n}$ under a uniform/flat prior).
 • Exponential with Gamma prior ($x_i \sim \text{Exp}(\theta)$, $\theta \sim \text{Gamma}(r, \lambda)$):
-$\^{\theta }_{\text{MAP}}=\frac{n+r-1}{\lambda +\sum _{i}x_{i}}$
+$\hat{\theta }_{\text{MAP}}=\frac{n+r-1}{\lambda +\sum _{i}x_{i}}$
 (for n + r > 1).
 • Gaussian prior as regularization ($\theta \sim \mathcal{N}(0, \tau^2 I)$):
-$\^{\theta }_{\text{MAP}}=\arg \min _{\theta }\,\bigl[-\log p(D\mid \theta )+\lambda \|{}\theta \|{}_{2}^{2}\bigr]$
+$\hat{\theta }_{\text{MAP}}=\arg \min _{\theta }\,\bigl[-\log p(D\mid \theta )+\lambda \|{}\theta \|{}_{2}^{2}\bigr]$
 which corresponds to L2 (ridge) regularization. [1] (https://web.stanford.edu/class/archive/cs/cs109/cs109.1218/files/student_drive/7.5.pdf), [2] (https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation), [3] (https://www.geeksforgeeks.org/machine-learning/maximum-a-posteriori-map-estimation/), [4] (https://medium.com/@anupamapb/ml-estimation-and-map-estimation-in-statistical-pattern-recognition-c015e24933c2), [5] (https://www.youtube.com/watch?v=jW_J-8S-gUc&t=627)
 
 Quick Notes
@@ -20,7 +20,7 @@ Quick Notes
 • How to compute it in general: Take the derivative of $\log p(D \mid \theta) + \log p(\theta)$ with respect to θ, set it to zero (checking boundaries/constraints), or run numerical optimization if no closed form exists.
 • Key caveat: Unlike the posterior mean (MMSE), MAP is a mode (point estimate), so it isn't invariant under nonlinear reparameterizations of θ and doesn't capture posterior uncertainty. [1] (http://ws.binghamton.edu/fowler/fowler%20personal%20page/EE522_files/EECE%20522%20Notes_26%20Ch_11B.pdf), [2] (https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation), [3] (https://www.youtube.com/watch?v=kkhdIriddSI), [4] (https://www.youtube.com/watch?v=vjYsR4hYoEU&t=199), [5] (https://www.youtube.com/watch?v=jW_J-8S-gUc&t=627)
 For more background or worked examples, see the Maximum a posteriori estimation entry on Wikipedia or the Maximum A Posteriori (MAP) Estimation guide on GeeksforGeeks. [1] (https://www.geeksforgeeks.org/machine-learning/maximum-a-posteriori-map-estimation/), [2] (https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation)
-Share your likelihood model, observed data (or counts/sample mean), and prior distribution so I can derive or compute $\^{\theta }_{\text{MAP}}$ step by step.
+Share your likelihood model, observed data (or counts/sample mean), and prior distribution so I can derive or compute $\hat{\theta }_{\text{MAP}}$ step by step.
 
 MLE (Maximum Likelihood Estimation) picks the parameter θ that makes the observed data most likely on its own, while MAP (Maximum A Posteriori) multiplies that likelihood by a prior belief p(θ) before maximizing.
 
@@ -72,7 +72,7 @@ What Each Estimator Maximizes or Averages
 • MLE finds the peak of the likelihood function $p(D \mid \theta)$ as a function of θ.
 • MAP finds the mode (peak) of the posterior distribution $p(\theta \mid D)$.
 • Posterior Mean (MMSE) takes the expected value (average) of the posterior distribution:
-$\^{\theta }_{\text{MMSE}}=\mathbb{E}[\theta \mid D]=\int \theta \,p(\theta \mid D)\,d\theta $
+$\hat{\theta }_{\text{MMSE}}=\mathbb{E}[\theta \mid D]=\int \theta \,p(\theta \mid D)\,d\theta $
 
 Why People Mix Them Up
 
