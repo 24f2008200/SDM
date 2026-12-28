@@ -1,3 +1,5 @@
+https://share.google/aimode/DjYU0abPWKXTCFeeO
+
 The Maximum A Posteriori (MAP) estimate of θ is the value that maximizes the posterior probability (or density) of θ given observed data D (or x), combining the data likelihood with a prior distribution: [1] (https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation), [2] (https://web.stanford.edu/class/archive/cs/cs109/cs109.1218/files/student_drive/7.5.pdf), [3] (https://www.cs.cmu.edu/~aarti/Class/10315_Spring22/lecs/MAP.pdf)
 $\hat{\theta }_{\text{MAP}}=\arg \max _{\theta }\,p(\theta \mid D)=\arg \max _{\theta }\,\bigl[p(D\mid \theta )\,p(\theta )\bigr]$
 In log form (often easier to differentiate or optimize): [1] (https://medium.com/@anupamapb/ml-estimation-and-map-estimation-in-statistical-pattern-recognition-c015e24933c2), [2] (https://www.youtube.com/watch?v=vjYsR4hYoEU&t=199)
