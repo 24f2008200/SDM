@@ -330,7 +330,9 @@ For all questions that involve multiple coin tosses, assume that the tosses are 
 
 ## Question 2 (short_answer)
 
-Consider an online learning problem with three experts in which a randomized algorithm $\mathcal{A}$ makes decisions by flipping a fair coin; if the coin lands heads, it outputs $1$ and $0$ if it lands tails. Five rounds of this algorithm are tabulated below:    $$
+Consider an online learning problem with three experts in which a randomized algorithm $\mathcal{A}$ makes decisions by flipping a fair coin; if the coin lands heads, it outputs $1$ and $0$ if it lands tails. Five rounds of this algorithm are tabulated below:    
+
+$$
 \begin{array}{|c|c|c|c|c|}
 \hline
 t & y^{t} & x_{1}^{t} & x_{2}^{t} & x_{3}^{t}\\
@@ -346,7 +348,9 @@ t & y^{t} & x_{1}^{t} & x_{2}^{t} & x_{3}^{t}\\
 5 & 1 & 0 & 0 & 1\\
 \hline
 \end{array}
-$$The true label at time $t$ is given by $y^{t}$. The prediction by the experts at time $t$ is denoted by $x_k^{t}$. Find the expected regret after $5$ rounds, i.e, compute $R_{5}(\mathcal{A})$. Enter your answer correct to one decimal place.
+$$
+
+The true label at time $t$ is given by $y^{t}$. The prediction by the experts at time $t$ is denoted by $x_k^{t}$. Find the expected regret after $5$ rounds, i.e, compute $R_{5}(\mathcal{A})$. Enter your answer correct to one decimal place.
 
 **Expected answer / accepted response:** 1.49,1.51
 
